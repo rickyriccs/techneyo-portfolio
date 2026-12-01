@@ -43,6 +43,8 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET || 'techneyo_jwt_super_secret_key_2026_production' }}
           ADMIN_EMAIL: ${{ vars.ADMIN_EMAIL || secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ vars.TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: |
           ACTUAL_HOST="${MYSQL_HOST:-${DB_HOST:-localhost}}"
           ACTUAL_PORT="${MYSQL_PORT:-3306}"
@@ -59,7 +61,9 @@ jobs:
             "MYSQL_PASSWORD=${ACTUAL_PASS}" \
             "JWT_SECRET=${JWT_SECRET}" \
             "ADMIN_EMAIL=${ACTUAL_ADMIN_EMAIL}" \
-            "ADMIN_PASSWORD=${ADMIN_PASSWORD}" > dist/.env
+            "ADMIN_PASSWORD=${ADMIN_PASSWORD}" \
+            "TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}" \
+            "TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}" > dist/.env
 
           chmod 600 dist/.env
           echo "Production .env created in dist/ with database: ${ACTUAL_DB} and user: ${ACTUAL_USER}"
