@@ -230,10 +230,9 @@ const Contact = () => {
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Business / Shop Name *</label>
+                    <label className={labelClass}>Business / Shop Name</label>
                     <input
                       type="text"
-                      required
                       value={form.businessName}
                       onChange={(e) => setForm({ ...form, businessName: e.target.value })}
                       className={fieldClass}
@@ -268,10 +267,9 @@ const Contact = () => {
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className={labelClass}>City *</label>
+                    <label className={labelClass}>City</label>
                     <input
                       type="text"
-                      required
                       value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })}
                       className={fieldClass}
@@ -330,9 +328,8 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className={labelClass}>What is your primary requirement? *</label>
+                  <label className={labelClass}>What is your primary requirement?</label>
                   <select
-                    required
                     value={form.need}
                     onChange={(e) => setForm({ ...form, need: e.target.value })}
                     className={`${fieldClass} bg-[#0b1329]`}
@@ -375,7 +372,6 @@ const Contact = () => {
                 <div>
                   <label className={labelClass}>Tell Us About Your Growth Goals</label>
                   <textarea
-                    required
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
