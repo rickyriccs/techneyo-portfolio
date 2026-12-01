@@ -88,30 +88,30 @@ export const HeroShowcase: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full min-w-0">
       {/* Silicon Valley Standard Browser Window */}
       <GlassCard
         className="overflow-hidden border border-white/[0.12] bg-[#06122B]/90 shadow-[0_20px_60px_-15px_rgba(1,27,82,0.8)]"
         glowColor="cyan"
       >
         {/* Browser Top Chrome / Nav Bar */}
-        <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#020817]/80 px-4 py-3">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 border-b border-white/[0.08] bg-[#020817]/80 px-3 sm:px-4 py-3">
           {/* macOS Window Controls */}
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
-            <span className="h-3 w-3 rounded-full bg-amber-500/80 shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
-            <span className="h-3 w-3 rounded-full bg-emerald-500/80 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
+            <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-500/80 shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+            <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500/80 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
           </div>
 
           {/* Interactive URL Bar */}
           <div
             onClick={handleCopyUrl}
             title="Click to copy demo URL"
-            className="flex max-w-[340px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-1 text-xs font-mono text-slate-300 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.06]"
+            className="flex min-w-0 max-w-[340px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 sm:px-3 py-1 text-xs font-mono text-slate-300 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.06]"
           >
-            <Lock size={11} className="text-emerald-400" />
+            <Lock size={11} className="shrink-0 text-emerald-400" />
             <span className="truncate">{currentIndustry.url}</span>
-            {isCopied && <span className="text-[10px] text-cyan-300 font-bold ml-1">Copied!</span>}
+            {isCopied && <span className="shrink-0 text-[10px] text-cyan-300 font-bold ml-1">Copied!</span>}
           </div>
 
           {/* 100/100 Core Web Vitals Micro-Badge */}

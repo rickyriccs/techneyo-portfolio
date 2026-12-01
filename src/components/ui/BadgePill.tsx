@@ -46,14 +46,14 @@ export const BadgePill: React.FC<BadgePillProps> = ({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-wide backdrop-blur-md transition-all duration-200",
+        "inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-wide backdrop-blur-md transition-all duration-200",
         getStyles(),
         className
       )}
       {...props}
     >
       {pulsing && (
-        <span className="relative flex h-2 w-2">
+        <span className="relative flex h-2 w-2 shrink-0">
           <span
             className={cn(
               "absolute inline-flex h-full w-full animate-ping rounded-full opacity-75",

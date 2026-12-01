@@ -287,9 +287,9 @@ const Index = () => {
           aria-hidden="true"
         />
 
-        <div className="section-container relative z-10 space-y-16">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-            <motion.div initial="hidden" animate="visible" className="space-y-6">
+        <div className="section-container relative z-10 w-full min-w-0 space-y-16">
+          <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+            <motion.div initial="hidden" animate="visible" className="min-w-0 space-y-6">
               <div className="flex flex-wrap items-center gap-2">
                 <BadgePill variant="orange" pulsing>
                   ⚡ Silicon Valley High-Craft • 70% Offshore Cost Arbitrage
@@ -346,7 +346,7 @@ const Index = () => {
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="w-full"
+              className="w-full min-w-0"
             >
               <HeroShowcase />
             </motion.div>
