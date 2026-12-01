@@ -8,12 +8,12 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 
 const navLinks = [
   { label: "Home", path: "/" },
-  { label: "Solution Finder", path: "/solution-finder", isHighlight: true, badge: "60s Quiz" },
+  // { label: "Solution Finder", path: "/solution-finder", isHighlight: true, badge: "60s Quiz" },
   { label: "Services", path: "/services" },
-  { label: "Global Model", path: "/global", icon: Globe },
-  { label: "Industries", path: "/industries" },
-  { label: "Free Audit", path: "/audit" },
-  { label: "Offers", path: "/offers" },
+  // { label: "Global Model", path: "/global", icon: Globe },
+  // { label: "Industries", path: "/industries" },
+  // { label: "Free Audit", path: "/audit" },
+  // { label: "Offers", path: "/offers" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
 ];
@@ -66,13 +66,13 @@ const Header = () => {
             </Link>
 
             {/* Subtle Availability Dot */}
-            <div className="hidden lg:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              </span>
-              <span>Available for Q1/Q2</span>
-            </div>
+            {/*<div className="hidden lg:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">*/}
+            {/*  <span className="relative flex h-1.5 w-1.5">*/}
+            {/*    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />*/}
+            {/*    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />*/}
+            {/*  </span>*/}
+            {/*  <span>Available for Q1/Q2</span>*/}
+            {/*</div>*/}
           </div>
 
           {/* Desktop Nav */}
