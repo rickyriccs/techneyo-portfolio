@@ -5,6 +5,7 @@ import { requireAdmin } from "../middleware/auth.js";
 import { enquiryRateLimiter, botDetectionFilter } from "../middleware/botProtection.js";
 import { logActivity } from "../logger.js";
 import { sendMetaCapiEvent } from "../lib/meta-capi.js";
+import { notifyTelegramEnquiry } from "../lib/telegram.js";
 
 const router = Router();
 
@@ -175,8 +176,9 @@ router.post("/", enquiryRateLimiter, botDetectionFilter, async (req, res) => {
       payload.lead_status,
     ]);
 
-    // Dispatch Slack alert asynchronously
+    // Dispatch Slack & Telegram alerts asynchronously
     dispatchSlackNotification(payload);
+    notifyTelegramEnquiry(payload);
 
     // Dispatch Meta Conversions API (CAPI) Lead event asynchronously
     sendMetaCapiEvent({

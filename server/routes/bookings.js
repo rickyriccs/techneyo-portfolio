@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { query } from "../db.js";
 import { requireAdmin } from "../middleware/auth.js";
 import { sendMetaCapiEvent } from "../lib/meta-capi.js";
+import { notifyTelegramBooking } from "../lib/telegram.js";
 
 const router = Router();
 
@@ -85,6 +86,19 @@ router.post("/", async (req, res) => {
       referrer || null,
       device_type || null,
     ]);
+
+    // Dispatch Telegram notification asynchronously
+    notifyTelegramBooking({
+      customer_name,
+      customer_email,
+      customer_phone,
+      business_name,
+      total_plan_price,
+      advance_amount_paid,
+      currency,
+      payment_status,
+      razorpay_payment_id,
+    });
 
     // Dispatch Meta Conversions API (CAPI) Purchase event
     sendMetaCapiEvent({
