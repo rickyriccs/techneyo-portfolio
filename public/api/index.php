@@ -681,21 +681,23 @@ if ($route === 'enquiries' && $method === 'POST') {
     $phone = trim($body['phone'] ?? '');
     $message = trim($body['message'] ?? '');
 
-    if (!$name || !$email) {
-        json_response(['error' => 'Name and email are required.'], 400);
+    if (!$name || !$phone) {
+        json_response(['error' => 'Name and phone number are required.'], 400);
     }
 
     // 3. Dot-trick Gmail spam filter (e.g. ip.o.zu.yu.cun6.1.0@gmail.com)
-    $cleanEmail = strtolower($email);
-    if (strpos($cleanEmail, '@gmail.com') !== false) {
-        $parts = explode('@', $cleanEmail);
-        $userPart = str_replace('.', '', $parts[0]);
-        if (strpos($userPart, 'ipozuyucun') !== false || strlen($userPart) > 30) {
-            json_response([
-                'success' => true,
-                'message' => 'Enquiry submitted successfully',
-                'id' => generate_uuid()
-            ]);
+    if ($email !== '') {
+        $cleanEmail = strtolower($email);
+        if (strpos($cleanEmail, '@gmail.com') !== false) {
+            $parts = explode('@', $cleanEmail);
+            $userPart = str_replace('.', '', $parts[0]);
+            if (strpos($userPart, 'ipozuyucun') !== false || strlen($userPart) > 30) {
+                json_response([
+                    'success' => true,
+                    'message' => 'Enquiry submitted successfully',
+                    'id' => generate_uuid()
+                ]);
+            }
         }
     }
 
@@ -773,6 +775,55 @@ if ($route === 'enquiries' && $method === 'POST') {
         }
     } catch (Exception $e) {
         // Do not fail user request if notification fails
+    }
+
+    // Send Telegram alert if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are configured
+    try {
+        $tgToken = trim((string)env_val('TELEGRAM_BOT_TOKEN', ''));
+        $tgChatIdsRaw = trim((string)env_val('TELEGRAM_CHAT_ID', ''));
+        if ($tgToken !== '' && $tgChatIdsRaw !== '') {
+            $esc = function ($v) {
+                return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            };
+            $serviceReq = $body['service_required'] ?? ($body['service_interested'] ?? 'General');
+            $sourcePg = $body['source_page'] ?? 'Direct';
+            $location = trim(implode(', ', array_filter([$body['city'] ?? '', $body['state'] ?? ''])));
+            $tgLines = array_filter([
+                "🔥 <b>New Customer Enquiry</b>",
+                "",
+                "<b>Name:</b> " . $esc($name),
+                "<b>Phone:</b> " . $esc($phone),
+                !empty($body['business_name']) ? "<b>Business:</b> " . $esc($body['business_name']) : null,
+                $email !== '' ? "<b>Email:</b> " . $esc($email) : null,
+                $location !== '' ? "<b>Location:</b> " . $esc($location) : null,
+                "<b>Service:</b> " . $esc($serviceReq ?: 'General'),
+                !empty($body['budget_range']) ? "<b>Budget:</b> " . $esc($body['budget_range']) : null,
+                "<b>Source Page:</b> " . $esc($sourcePg ?: 'Direct'),
+                "",
+                "<b>Message / Requirements:</b>\n" . $esc($message !== '' ? $message : 'No notes provided'),
+            ], function ($line) { return $line !== null; });
+
+            $tgText = implode("\n", $tgLines);
+            $tgUrl = "https://api.telegram.org/bot{$tgToken}/sendMessage";
+            $chatIds = array_filter(array_map('trim', explode(',', $tgChatIdsRaw)));
+            foreach ($chatIds as $chatId) {
+                $ch = curl_init($tgUrl);
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+                curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+                    'chat_id' => $chatId,
+                    'text' => $tgText,
+                    'parse_mode' => 'HTML',
+                    'disable_web_page_preview' => true,
+                ]));
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+                curl_setopt($ch, CURLOPT_TIMEOUT, 3);
+                curl_exec($ch);
+                curl_close($ch);
+            }
+        }
+    } catch (Exception $e) {
+        // Do not fail user request if Telegram notification fails
     }
 
     json_response([
