@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - production
-  schedule:
-    # Runs daily at 02:00 UTC (07:30 AM IST) to generate and deploy fresh sitemap
-    - cron: '0 2 * * *'
   workflow_dispatch:
 
 jobs:
@@ -17,6 +14,8 @@ jobs:
     steps:
       - name: Checkout production branch
         uses: actions/checkout@v4
+        with:
+          ref: production
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
