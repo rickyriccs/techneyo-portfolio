@@ -118,6 +118,7 @@
   }
 
   .public-premium {
+    color-scheme: dark;
     background:
       radial-gradient(circle at 20% 0%, rgb(0 212 255 / 0.14), transparent 18rem),
       #030711;
@@ -390,13 +391,17 @@
 
   /* --- Brand Logo-Derived Tokens & Silicon Valley Utilities --- */
   .brand-gradient-text {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 50%, #FE6F17 100%);
+    color: #FE6F17;
+    background: linear-gradient(135deg, #FED7AA 0%, #FB923C 45%, #FE6F17 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .brand-gradient-cyan {
-    background: linear-gradient(135deg, #00A0E0 0%, #38BDF8 60%, #FFFFFF 100%);
+    color: #38BDF8;
+    background: linear-gradient(135deg, #00A0E0 0%, #38BDF8 60%, #E0F2FE 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
