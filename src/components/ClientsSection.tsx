@@ -91,22 +91,22 @@ const ClientsSection = () => {
   };
 
   return (
-    <section className="premium-section bg-white/[0.01] border-y border-white/5 py-24">
+    <section className="premium-section bg-slate-50/70 border-y border-border py-20 dark:bg-white/[0.01] dark:border-white/5">
       <div className="section-container">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="space-y-16"
+          className="space-y-14"
         >
           {/* Section Header */}
           <motion.div variants={fadeUp} custom={0} className="mx-auto max-w-3xl text-center">
             <p className="premium-eyebrow">Proven Experience</p>
-            <h2 className="font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold leading-tight text-[#011B52] dark:text-white sm:text-5xl">
               Trusted by Forward-Thinking Businesses
             </h2>
-            <p className="mt-4 text-base leading-7 text-white/60 sm:text-lg">
-              We collaborate with companies across India to design websites, configure CRM systems, and automate workflows.
+            <p className="mt-4 text-base leading-7 text-muted-foreground dark:text-white/60 sm:text-lg">
+              We collaborate with companies across India & worldwide to design websites, configure CRM systems, and automate workflows.
             </p>
           </motion.div>
 
@@ -118,7 +118,7 @@ const ClientsSection = () => {
                 variants={fadeUp}
                 custom={index + 1}
                 onClick={() => setSelectedClient(client)}
-                className="premium-card premium-card-hover group relative flex flex-col items-center justify-between p-5 min-h-[145px] cursor-pointer text-center transition-all duration-300 hover:border-cyan-500/30"
+                className="premium-card premium-card-hover group relative flex flex-col items-center justify-between p-5 min-h-[145px] cursor-pointer text-center transition-all duration-300 hover:border-[#00A0E0]/40"
               >
                 {client.company_website_url && (
                   <a
@@ -126,7 +126,7 @@ const ClientsSection = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute top-2.5 right-2.5 p-1 rounded-md text-white/30 hover:text-cyan-300 hover:bg-white/5 transition-all z-10"
+                    className="absolute top-2.5 right-2.5 p-1 rounded-md text-muted-foreground/50 hover:text-[#00A0E0] hover:bg-secondary transition-all z-10 dark:text-white/30 dark:hover:text-cyan-300 dark:hover:bg-white/5"
                     title={`Visit ${client.company_name} website`}
                     aria-label={`Visit ${client.company_name} website`}
                   >

@@ -70,7 +70,7 @@ const Services = () => {
   const { openProposalModal } = usePersonalization();
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-[#030711] text-white">
+    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
       <PageMeta
         title="Services | High-Converting Websites, Mobile Apps & Digital Marketing"
         description={pageDescriptions.services}
@@ -85,20 +85,20 @@ const Services = () => {
         <div className="premium-orbit premium-orbit-a" />
         <div className="section-container relative z-10">
           <motion.div initial="hidden" animate="visible" className="max-w-3xl">
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-xs font-semibold uppercase tracking-wider mb-4">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 border border-[#00A0E0]/25 text-xs font-semibold uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               Simple & Clear Business Services
             </motion.div>
-            <motion.h1 variants={fadeUp} custom={1} className="mb-6 font-display text-4xl font-bold leading-tight text-white sm:text-6xl">
+            <motion.h1 variants={fadeUp} custom={1} className="mb-6 font-display text-4xl font-bold leading-tight text-[#011B52] dark:text-white sm:text-6xl">
               Services Designed to Bring You More Customers & Sales.
             </motion.h1>
-            <motion.p variants={fadeUp} custom={2} className="max-w-2xl text-lg leading-8 text-white/70">
-              No technical confusion. We build fast websites, mobile apps, viral social media Reels, and Google ads that turn online visitors into paying clients.
+            <motion.p variants={fadeUp} custom={2} className="max-w-2xl text-lg leading-8 text-muted-foreground dark:text-white/70">
+              No technical confusion. We build fast websites, mobile apps, custom CRMs, and AI automation that turn online visitors into paying clients.
             </motion.p>
             <motion.div variants={fadeUp} custom={3} className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/audit"
-                className="premium-btn border border-cyan-400/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 flex items-center gap-2 shadow-lg shadow-cyan-500/10 font-bold"
+                className="premium-btn border border-[#00A0E0]/40 bg-[#00A0E0]/10 text-[#0284C7] hover:bg-[#00A0E0]/20 dark:text-cyan-200 flex items-center gap-2 font-bold"
               >
                 <span>⚡ Free 360° Audit</span>
               </Link>
@@ -163,22 +163,22 @@ const Services = () => {
       <ServiceMatrix />
 
       {/* Business Outcomes Section */}
-      <section className="py-16 bg-white/[0.02] border-y border-white/10">
+      <section className="py-16 bg-slate-50/80 border-y border-border dark:bg-white/[0.02] dark:border-white/10">
         <div className="section-container">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider block mb-2">How We Help Your Business Grow</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">4 Simple Steps to Get More Customers Online</h2>
+            <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block mb-2">How We Help Your Business Grow</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#011B52] dark:text-white">4 Simple Steps to Get More Customers Online</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {businessOutcomes.map((item, idx) => {
               const IconComp = item.icon;
               return (
-                <div key={idx} className="p-6 rounded-2xl bg-[#0b1329]/90 border border-white/10 shadow-xl space-y-4">
-                  <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-300 w-fit">
+                <div key={idx} className="p-6 rounded-2xl bg-card border border-border shadow-sm dark:bg-[#0b1329]/90 dark:border-white/10 dark:shadow-xl space-y-4">
+                  <div className="p-3 rounded-xl bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 w-fit">
                     <IconComp className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
-                  <p className="text-sm text-white/70 leading-relaxed">{item.desc}</p>
+                  <h3 className="font-display text-lg font-bold text-[#011B52] dark:text-white">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground dark:text-white/70 leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -190,20 +190,20 @@ const Services = () => {
       <section className="py-16">
         <div className="section-container">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1 text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider mb-2">
               <HelpCircle className="w-4 h-4" /> Frequently Asked Questions
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">Clear Answers for Business Owners</h2>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#011B52] dark:text-white">Clear Answers for Business Owners</h2>
           </div>
 
           <div className="max-w-3xl mx-auto space-y-4">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-[#0b1329]/80 border border-white/10 shadow-md">
-                <h4 className="font-display text-base font-bold text-white mb-2 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+              <div key={idx} className="p-5 rounded-2xl bg-card border border-border shadow-sm dark:bg-[#0b1329]/80 dark:border-white/10 dark:shadow-md">
+                <h4 className="font-display text-base font-bold text-[#011B52] dark:text-white mb-2 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#00A0E0] shrink-0" />
                   {faq.q}
                 </h4>
-                <p className="text-sm text-white/70 leading-relaxed pl-6">
+                <p className="text-sm text-muted-foreground dark:text-white/70 leading-relaxed pl-6">
                   {faq.a}
                 </p>
               </div>
@@ -213,12 +213,12 @@ const Services = () => {
       </section>
 
       {/* Final Call to Action */}
-      <section className="py-16 bg-gradient-to-r from-cyan-900/30 via-[#0b1329] to-blue-900/30 border-t border-white/10">
+      <section className="py-16 bg-slate-50 border-t border-border dark:bg-gradient-to-r dark:from-cyan-900/30 dark:via-[#0b1329] dark:to-blue-900/30 dark:border-white/10">
         <div className="section-container text-center max-w-3xl mx-auto space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
             Ready to Stand Out & Get More Enquiries?
           </h2>
-          <p className="text-base text-white/70">
+          <p className="text-base text-muted-foreground dark:text-white/70">
             Tell us your business goal and we’ll prepare a custom proposal with zero technical jargon.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">

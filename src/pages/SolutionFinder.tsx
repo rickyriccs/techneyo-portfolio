@@ -224,7 +224,7 @@ export default function SolutionFinder() {
         schema={organizationSchema}
       />
 
-      <div className="relative min-h-screen bg-[#030711] pt-24 pb-20 text-white selection:bg-cyan-500/30 selection:text-cyan-200">
+      <div className="public-premium relative min-h-screen bg-background pt-24 pb-20 text-foreground selection:bg-[#00A0E0]/20">
         {/* Subtle background glow effects */}
         <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-600/10 blur-[130px]" />
         <div className="pointer-events-none absolute top-1/3 -right-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[140px]" />
@@ -245,16 +245,16 @@ export default function SolutionFinder() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-3xl font-extrabold tracking-tight sm:text-5xl text-white"
+              className="text-3xl font-extrabold tracking-tight sm:text-5xl text-[#011B52] dark:text-white"
             >
-              Determine What Your Business <span className="text-gradient">Actually Needs</span>
+              Determine What Your Business <span className="brand-gradient-text">Actually Needs</span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-gray-400"
+              className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground dark:text-gray-400"
             >
               Answer 4 quick questions to receive real-time urgency hints, industry revenue benchmarks, and an immediate tailored solution you can deploy in days.
             </motion.p>
@@ -262,8 +262,8 @@ export default function SolutionFinder() {
 
           {/* Real-time Urgency Gauge & Step Progress Bar (Steps 1-4) */}
           {step <= 4 && (
-            <div className="mb-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-xl shadow-xl">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="mb-8 rounded-2xl border border-border bg-card p-4 shadow-md dark:border-white/10 dark:bg-white/[0.03] dark:shadow-xl">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border dark:border-white/10 pb-4">
                 {/* Step Indicators */}
                 <div className="flex items-center gap-2">
                   {[1, 2, 3, 4].map((s) => (

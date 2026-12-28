@@ -2,6 +2,7 @@ import { useState, useId } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import ProblemSolverSection from "@/components/ProblemSolverSection";
+import { PortfolioBentoGrid } from "@/components/portfolio/PortfolioBentoGrid";
 import {
   Code2,
   Cpu,
@@ -421,7 +422,6 @@ const Portfolio = () => {
   const budgetSelectId = useId();
 
   const [activeTechCategory, setActiveTechCategory] = useState<TechCategory>("All Tools");
-  const [activeProjectCategory, setActiveProjectCategory] = useState<ProjectCategory>("All Solutions");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [formMountTime] = useState<number>(Date.now());
 
@@ -496,11 +496,6 @@ const Portfolio = () => {
     activeTechCategory === "All Tools"
       ? techItems
       : techItems.filter((t) => t.category === activeTechCategory);
-
-  const filteredProjects =
-    activeProjectCategory === "All Solutions"
-      ? projectsList
-      : projectsList.filter((p) => p.category === activeProjectCategory);
 
   const portfolioSchema = {
     "@context": "https://schema.org",
@@ -882,89 +877,14 @@ const Portfolio = () => {
 
       {/* WORK SHOWCASE ("SOLUTIONS WE'VE BUILT") */}
       <section id="work" className="border-t border-white/10 bg-white/[0.01] py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-                Real Projects
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
-                Solutions We've Built For Clients
-              </h2>
-              <p className="mt-2 text-sm text-white/60">
-                Explore real business problems we solved with simple, high-impact digital products.
-              </p>
-            </div>
-
-            {/* Category Filter */}
-            <div className="flex flex-wrap gap-2">
-              {projectCategories.map((pCat) => (
-                <button
-                  key={pCat}
-                  onClick={() => setActiveProjectCategory(pCat)}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    activeProjectCategory === pCat
-                      ? "bg-cyan-400 text-black font-bold"
-                      : "border border-white/10 bg-white/5 text-white/60 hover:text-white"
-                  }`}
-                >
-                  {pCat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((p) => (
-              <motion.div
-                key={p.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-cyan-400/40 hover:bg-white/[0.06]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold text-cyan-300">
-                      {p.tag}
-                    </span>
-                    <span className="text-[10px] font-medium text-white/40">{p.easyTech}</span>
-                  </div>
-
-                  <h3 className="mt-4 font-display text-lg font-bold text-white">{p.title}</h3>
-
-                  <div className="mt-4 space-y-2 text-xs">
-                    <div className="rounded-lg bg-red-500/10 p-2.5 border border-red-500/20">
-                      <span className="font-bold text-red-400">The Problem: </span>
-                      <span className="text-white/70">{p.problem}</span>
-                    </div>
-
-                    <div className="rounded-lg bg-cyan-500/10 p-2.5 border border-cyan-500/20">
-                      <span className="font-bold text-cyan-300">What We Built: </span>
-                      <span className="text-white/70">{p.solution}</span>
-                    </div>
-                  </div>
-
-                  {/* Impact */}
-                  <div className="mt-4 flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20">
-                    <TrendingUp size={16} className="shrink-0" />
-                    <span>Business Result: {p.result}</span>
-                  </div>
-                </div>
-
-                <a
-                  href="#lead-form-section"
-                  onClick={() => handleServiceSelect(p.tag)}
-                  className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 py-2.5 text-xs font-bold text-white transition-all hover:border-cyan-400 hover:bg-cyan-400 hover:text-black"
-                >
-                  <span>Build Something Similar</span>
-                  <ArrowRight size={14} />
-                </a>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+      <PortfolioBentoGrid
+        title="Solutions We've Built For Clients"
+        subtitle="Explore real business problems we solved—click any project to inspect the challenge, architecture, and verified outcomes."
+        onBuildSimilar={(tag) => {
+          handleServiceSelect(tag);
+          document.getElementById("lead-form-section")?.scrollIntoView({ behavior: "smooth" });
+        }}
+      />
       </section>
 
       {/* HOW WE WORK (5-STEP SIMPLE PROCESS) */}

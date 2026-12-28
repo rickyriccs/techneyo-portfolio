@@ -207,7 +207,7 @@ export const Audit: React.FC = () => {
   };
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-[#030711] text-white">
+    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
       <PageMeta
         title="Free 360° Website & Digital Presence Audit | Techneyo Solutions"
         description="Run an instant 360° audit of your business website and online presence. Discover mobile speed bottlenecks, SEO gaps, conversion leaks, and competitor benchmarks."
@@ -225,16 +225,16 @@ export const Audit: React.FC = () => {
             <motion.div
               variants={fadeUp}
               custom={0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 text-xs font-semibold uppercase tracking-wider mb-5 shadow-lg shadow-cyan-500/10"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 border border-[#00A0E0]/25 text-xs font-semibold uppercase tracking-wider mb-5"
             >
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <Sparkles className="w-4 h-4 text-[#00A0E0]" />
               Global 360° Digital Health & Growth Analyzer
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
               custom={1}
-              className="font-display text-4xl font-extrabold leading-tight text-white sm:text-6xl tracking-tight"
+              className="font-display text-4xl font-extrabold leading-tight text-[#011B52] dark:text-white sm:text-6xl tracking-tight"
             >
               Is Your Website Losing You High-Paying Customers?
             </motion.h1>
@@ -242,7 +242,7 @@ export const Audit: React.FC = () => {
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="mt-5 text-lg leading-8 text-white/70 max-w-2xl mx-auto"
+              className="mt-5 text-lg leading-8 text-muted-foreground dark:text-white/70 max-w-2xl mx-auto"
             >
               Enter your website URL below. Our automated engine analyzes your mobile speed, Google SEO ranking signals, WhatsApp conversion hooks, and benchmarks you against competitors in seconds.
             </motion.p>
@@ -253,15 +253,15 @@ export const Audit: React.FC = () => {
       {/* Audit Form Card */}
       <section className="relative z-10 -mt-4 pb-16">
         <div className="section-container max-w-3xl mx-auto">
-          <div className="relative rounded-2xl border border-white/10 bg-[#0b1329]/90 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+          <div className="relative rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xl dark:border-white/10 dark:bg-[#0b1329]/90">
             <form onSubmit={handleStartAudit} className="space-y-6">
               {/* Primary URL */}
               <div>
-                <label className="block text-sm font-semibold text-white/90 mb-2">
+                <label className="block text-sm font-semibold text-foreground dark:text-white/90 mb-2">
                   Your Business Website URL
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-4 text-cyan-400">
+                  <div className="absolute left-4 text-[#00A0E0]">
                     <Globe className="w-5 h-5" />
                   </div>
                   <input
@@ -270,7 +270,7 @@ export const Audit: React.FC = () => {
                     placeholder="e.g. yourbusiness.com or https://company.com"
                     value={targetUrl}
                     onChange={(e) => setTargetUrl(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black/40 py-3.5 pl-12 pr-4 text-white placeholder-white/40 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 text-base"
+                    className="w-full rounded-xl border border-border bg-background py-3.5 pl-12 pr-4 text-foreground placeholder-muted-foreground focus:border-[#00A0E0] focus:outline-none focus:ring-2 focus:ring-[#00A0E0]/20 text-base dark:border-white/15 dark:bg-black/40 dark:text-white dark:placeholder-white/40"
                   />
                 </div>
               </div>

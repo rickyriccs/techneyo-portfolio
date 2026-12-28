@@ -14,6 +14,7 @@ const ALLOWED_TABLES = new Set([
   "digital_tools",
   "blogs",
   "portfolio_clients",
+  "case_studies",
   "contact_enquiries",
   "offer_bookings",
   "client_needs_assessments",

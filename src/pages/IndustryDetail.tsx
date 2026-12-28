@@ -63,7 +63,7 @@ export const IndustryDetail: React.FC = () => {
 
   if (!industry) {
     return (
-      <div className="min-h-screen bg-[#030711] text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
         <div className="text-center space-y-4 max-w-md">
           <AlertTriangle className="w-12 h-12 text-yellow-400 mx-auto" />
           <h2 className="text-2xl font-bold font-display">Industry Solution Not Found</h2>
@@ -105,7 +105,7 @@ export const IndustryDetail: React.FC = () => {
   };
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-[#030711] text-white">
+    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
       <PageMeta
         title={`${industry.title} Website & Digital Growth Solutions | Techneyo`}
         description={industry.heroDescription}

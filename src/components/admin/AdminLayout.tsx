@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { BarChart3, BookOpen, BriefcaseBusiness, Building2, CreditCard, FileText, Gift, LayoutDashboard, LogOut, Package, Settings, Shield, Sparkles, TrendingUp, UserCheck, Wrench } from "lucide-react";
+import { BarChart3, BookOpen, BriefcaseBusiness, Building2, CreditCard, FileText, Gift, Layers, LayoutDashboard, LogOut, Package, Settings, Shield, Sparkles, TrendingUp, UserCheck, Wrench } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAdminAuth } from "@/lib/admin-auth";
 
@@ -16,6 +16,7 @@ const adminLinks = [
   { label: "Packages", path: "/admin/packages", icon: Package },
   { label: "Tools", path: "/admin/tools", icon: Wrench },
   { label: "Portfolio", path: "/admin/portfolio", icon: Building2 },
+  { label: "Case Studies", path: "/admin/case-studies", icon: Layers },
   { label: "Logs", path: "/admin/logs", icon: BarChart3 },
   { label: "Settings", path: "/admin/settings", icon: Settings },
 ];

@@ -30,32 +30,32 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="relative border-t border-white/[0.08] bg-[#020817] text-white overflow-hidden">
+    <footer className="relative border-t border-border bg-slate-50 text-foreground overflow-hidden dark:border-white/[0.08] dark:bg-[#020817] dark:text-white">
       {/* Ambient glow background */}
       <div
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[350px] w-[600px] -translate-x-1/2 rounded-full bg-gradient-to-t from-[#011B52]/40 to-transparent blur-[120px]"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-[350px] w-[600px] -translate-x-1/2 rounded-full bg-gradient-to-t from-[#00A0E0]/10 to-transparent blur-[120px] dark:from-[#011B52]/40"
         aria-hidden="true"
       />
 
       {/* Dual Conversion Banner */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-16">
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.12] bg-gradient-to-r from-[#06122B] via-[#0B1E45] to-[#020817] p-8 sm:p-12 shadow-[0_20px_50px_rgba(1,27,82,0.6)]">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-white p-8 sm:p-12 shadow-lg shadow-slate-900/5 dark:border-white/[0.12] dark:bg-gradient-to-r dark:from-[#06122B] dark:via-[#0B1E45] dark:to-[#020817] dark:shadow-[0_20px_50px_rgba(1,27,82,0.6)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Pathway 1: Solution Finder Quiz */}
-            <div className="space-y-4 lg:border-r lg:border-white/[0.08] lg:pr-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+            <div className="space-y-4 lg:border-r lg:border-border dark:lg:border-white/[0.08] lg:pr-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
                 <Sparkles size={12} className="text-[#00A0E0]" />
                 <span>Instant Self-Service</span>
               </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#011B52] dark:text-white">
                 Find Your Solution in 60 Seconds
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
                 Answer 4 quick questions about your industry bottleneck to receive instant recommendations, urgency ratings, and immediate solutions.
               </p>
               <Link to="/solution-finder" className="inline-block">
-                <button className="btn-brand-secondary rounded-xl px-5 py-2.5 text-xs font-bold text-cyan-200 hover:text-white flex items-center gap-2">
-                  <Sparkles size={14} className="text-cyan-400" />
+                <button className="btn-brand-secondary rounded-xl px-5 py-2.5 text-xs font-bold text-[#011B52] dark:text-cyan-200 dark:hover:text-white flex items-center gap-2">
+                  <Sparkles size={14} className="text-[#00A0E0] dark:text-cyan-400" />
                   <span>Start 60s Needs Quiz →</span>
                 </button>
               </Link>
@@ -63,15 +63,15 @@ const Footer = () => {
 
             {/* Pathway 2: Executive Strategy Call */}
             <div className="space-y-4 lg:pl-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-[#FE6F17]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-[#FE6F17]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-orange-300">
                 <Calendar size={12} className="text-[#FE6F17]" />
                 <span>Executive Strategy Call</span>
               </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#011B52] dark:text-white">
                 Book a 15-Minute Architecture Session
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Direct discussion with our lead systems architect. Review scope, offshore cost arbitrage, and receive a fixed-price roadmap within 24 hours.
+              <p className="text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
+                Direct discussion with our lead systems architect. Review scope, timeline, and receive a clear roadmap within 24 hours.
               </p>
               <Link to="/contact" className="inline-block">
                 <MagneticButton variant="primary" className="py-2.5 px-6 text-xs font-bold shadow-brand-orange">
@@ -89,7 +89,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand & Socials */}
           <div className="space-y-4">
-            <div className="flex h-12 w-40 items-center justify-center rounded-lg bg-white px-2 py-1 shadow-[0_0_20px_rgba(0,160,224,0.15)]">
+            <div className="flex h-12 w-40 items-center justify-center rounded-lg border border-border bg-white px-2 py-1 shadow-sm dark:border-transparent dark:shadow-[0_0_20px_rgba(0,160,224,0.15)]">
               <img
                 src="/logo.png"
                 alt="Techneyo Solutions Logo"
@@ -99,18 +99,18 @@ const Footer = () => {
                 className="h-full w-full object-contain"
               />
             </div>
-            <p className="text-sm leading-relaxed text-slate-400">
-              {businessInfo.name} delivers Silicon Valley-calibre web software, mobile apps, and autonomous AI systems with global offshore cost efficiency.
+            <p className="text-sm leading-relaxed text-muted-foreground dark:text-slate-400">
+              {businessInfo.name} designs and engineers high-converting websites, custom web apps, mobile apps, and AI/WhatsApp automation systems.
             </p>
 
             {/* Operating Hours Pill */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#06122B] p-3 text-xs text-slate-300 space-y-1">
-              <div className="flex items-center gap-2 font-medium text-cyan-300">
+            <div className="rounded-xl border border-border bg-white p-3 text-xs text-foreground/80 dark:border-white/[0.08] dark:bg-[#06122B] dark:text-slate-300 space-y-1">
+              <div className="flex items-center gap-2 font-medium text-[#0284C7] dark:text-cyan-300">
                 <Clock size={13} />
                 <span>Working Hours (IST):</span>
               </div>
-              <p className="text-slate-400 pl-5">Mon - Sat: 11:00 AM - 7:00 PM</p>
-              <p className="text-emerald-400 pl-5 font-mono text-[11px]">Daily US & CA overlap guaranteed</p>
+              <p className="text-muted-foreground dark:text-slate-400 pl-5">Mon - Sat: 11:00 AM - 7:00 PM</p>
+              <p className="text-emerald-600 dark:text-emerald-400 pl-5 font-mono text-[11px]">Daily US & CA overlap guaranteed</p>
             </div>
 
             <div className="flex gap-2.5 pt-1">
@@ -124,7 +124,7 @@ const Footer = () => {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-300 transition-all"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-white text-slate-600 hover:border-[#00A0E0]/40 hover:bg-[#00A0E0]/10 hover:text-[#0284C7] transition-all dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300"
                 >
                   <Icon size={16} />
                 </a>
@@ -134,7 +134,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display font-semibold text-white tracking-wide mb-4">
+            <h4 className="font-display font-semibold text-[#011B52] dark:text-white tracking-wide mb-4">
               Navigation & Platforms
             </h4>
             <ul className="space-y-2.5">
@@ -142,7 +142,7 @@ const Footer = () => {
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="text-sm text-slate-400 hover:text-cyan-300 transition-colors"
+                    className="text-sm text-muted-foreground hover:text-[#00A0E0] dark:text-slate-400 dark:hover:text-cyan-300 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -153,7 +153,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-display font-semibold text-white tracking-wide mb-4">
+            <h4 className="font-display font-semibold text-[#011B52] dark:text-white tracking-wide mb-4">
               Core Engineering
             </h4>
             <ul className="space-y-2.5">
@@ -161,7 +161,7 @@ const Footer = () => {
                 <li key={s.path}>
                   <Link
                     to={s.path}
-                    className="text-sm text-slate-400 hover:text-cyan-300 transition-colors"
+                    className="text-sm text-muted-foreground hover:text-[#00A0E0] dark:text-slate-400 dark:hover:text-cyan-300 transition-colors"
                   >
                     {s.label}
                   </Link>
@@ -172,42 +172,42 @@ const Footer = () => {
 
           {/* Direct Contact & Verified Badges */}
           <div>
-            <h4 className="font-display font-semibold text-white tracking-wide mb-4">
+            <h4 className="font-display font-semibold text-[#011B52] dark:text-white tracking-wide mb-4">
               Direct Contact & Support
             </h4>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <ul className="space-y-3 text-sm text-muted-foreground dark:text-slate-400">
               <li className="flex items-center gap-3">
-                <Phone size={15} className="shrink-0 text-cyan-400" />
-                <a href={businessInfo.phoneHref} className="hover:text-white transition-colors">
+                <Phone size={15} className="shrink-0 text-[#00A0E0] dark:text-cyan-400" />
+                <a href={businessInfo.phoneHref} className="hover:text-foreground dark:hover:text-white transition-colors">
                   {businessInfo.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={15} className="shrink-0 text-cyan-400" />
-                <a href={`mailto:${businessInfo.email}`} className="hover:text-white transition-colors">
+                <Mail size={15} className="shrink-0 text-[#00A0E0] dark:text-cyan-400" />
+                <a href={`mailto:${businessInfo.email}`} className="hover:text-foreground dark:hover:text-white transition-colors">
                   {businessInfo.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <MessageCircle size={15} className="shrink-0 text-emerald-400" />
+                <MessageCircle size={15} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <a
                   href={businessInfo.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:underline transition-colors font-medium"
+                  className="text-emerald-600 dark:text-emerald-400 hover:underline transition-colors font-medium"
                 >
                   Direct WhatsApp Channel →
                 </a>
               </li>
             </ul>
 
-            <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#06122B] p-3 text-xs text-slate-400 space-y-2">
-              <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <div className="mt-6 rounded-xl border border-border bg-white p-3 text-xs text-muted-foreground dark:border-white/[0.08] dark:bg-[#06122B] dark:text-slate-400 space-y-2">
+              <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                 <ShieldCheck size={14} />
                 <span>100% Day-One IP Transferred</span>
               </div>
               <p className="text-[11px] leading-relaxed">
-                Delaware & Canada NDA compliant contracts. High-security escrow and encrypted repositories.
+                Milestone-based approvals, NDA-compliant contracts, and encrypted repositories.
               </p>
             </div>
           </div>
@@ -215,11 +215,11 @@ const Footer = () => {
       </div>
 
       {/* Sub-footer Copyright */}
-      <div className="border-t border-white/[0.08] bg-[#010B1E]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div className="border-t border-border bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#010B1E]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted-foreground dark:text-slate-500">
           <p>© {new Date().getFullYear()} {businessInfo.name}. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <span>Delaware & Ontario Standard Architecture</span>
+            <span>Light & Dark Experience</span>
             <span>•</span>
             <span>Sub-Second Response Guarantee</span>
           </div>

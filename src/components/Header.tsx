@@ -1,19 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Sparkles, Menu, MessageCircle, X, Globe, Calendar } from "lucide-react";
+import { Menu, MessageCircle, X, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { businessInfo } from "@/lib/business-info";
-import { usePersonalization } from "@/context/PersonalizationContext";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
   { label: "Home", path: "/" },
-  // { label: "Solution Finder", path: "/solution-finder", isHighlight: true, badge: "60s Quiz" },
+  { label: "Portfolio", path: "/portfolio" },
   { label: "Services", path: "/services" },
-  // { label: "Global Model", path: "/global", icon: Globe },
-  // { label: "Industries", path: "/industries" },
-  // { label: "Free Audit", path: "/audit" },
-  // { label: "Offers", path: "/offers" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
 ];
@@ -22,7 +18,6 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const { openProposalModal } = usePersonalization();
 
   useEffect(() => {
     setIsOpen(false);
@@ -46,8 +41,8 @@ const Header = () => {
       <div
         className={`mx-auto max-w-7xl rounded-2xl border transition-all duration-300 ${
           isScrolled
-            ? "border-white/15 bg-[#06122B]/90 shadow-[0_12px_36px_0_rgba(1,27,82,0.6)] backdrop-blur-2xl"
-            : "border-white/[0.08] bg-[#06122B]/75 shadow-[0_8px_30px_0_rgba(1,27,82,0.35)] backdrop-blur-xl"
+            ? "border-border/90 bg-white/90 shadow-lg shadow-slate-900/5 backdrop-blur-2xl dark:border-white/15 dark:bg-[#06122B]/90 dark:shadow-[0_12px_36px_0_rgba(1,27,82,0.6)]"
+            : "border-border/70 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#06122B]/75 dark:shadow-[0_8px_30px_0_rgba(1,27,82,0.35)]"
         }`}
       >
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
@@ -79,35 +74,26 @@ const Header = () => {
           <nav className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const active = isActive(link.path);
-              const Icon = link.icon;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`relative rounded-lg px-3 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${
+                  className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${
                     active
-                      ? "text-white"
-                      : link.isHighlight
-                      ? "text-orange-300 hover:text-white"
-                      : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                      ? "text-[#011B52] dark:text-white"
+                      : "text-slate-600 hover:text-[#011B52] hover:bg-slate-100/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06]"
                   }`}
                 >
                   {/* Sliding active pill indicator */}
                   {active && (
                     <motion.div
                       layoutId="navActiveIndicator"
-                      className="absolute inset-0 rounded-lg bg-white/[0.1] border border-cyan-400/30 shadow-[0_0_15px_rgba(0,160,224,0.2)]"
+                      className="absolute inset-0 rounded-lg bg-[#00A0E0]/10 border border-[#00A0E0]/30 dark:bg-white/[0.1] dark:border-cyan-400/30 dark:shadow-[0_0_15px_rgba(0,160,224,0.2)]"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5">
-                    {Icon && <Icon size={12} className="text-cyan-400" />}
                     {link.label}
-                    {link.badge && (
-                      <span className="rounded-full bg-[#FE6F17]/20 border border-[#FE6F17]/40 px-1.5 py-0.2 text-[10px] text-orange-300 font-bold uppercase tracking-wider">
-                        {link.badge}
-                      </span>
-                    )}
                   </span>
                 </Link>
               );
@@ -115,44 +101,33 @@ const Header = () => {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden md:flex items-center gap-2">
-            <button
-              onClick={() => openProposalModal()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-cyan-400/30 hover:bg-white/[0.1] hover:text-white"
-            >
-              <Sparkles size={13} className="text-cyan-400" />
-              <span>AI Proposal</span>
-            </button>
+          <div className="hidden md:flex items-center gap-2.5">
+            <ThemeToggle />
 
             <Link to="/contact">
               <MagneticButton
                 variant="primary"
-                className="py-1.5 px-4 text-xs shadow-brand-orange"
+                className="py-2 px-4 text-xs shadow-brand-orange"
               >
                 <Calendar size={13} />
                 <span>Book Strategy Call</span>
               </MagneticButton>
             </Link>
-
-            <a
-              href={businessInfo.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 transition-all hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-400"
-            >
-              <MessageCircle size={15} />
-            </a>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation"
-            className="rounded-xl border border-white/10 bg-white/[0.05] p-2 text-white transition-colors hover:bg-white/10 xl:hidden"
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile controls */}
+          <div className="flex items-center gap-2 xl:hidden">
+            <div className="md:hidden">
+              <ThemeToggle />
+            </div>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation"
+              className="rounded-xl border border-border bg-secondary/70 p-2 text-foreground transition-colors hover:bg-secondary dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:bg-white/10"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu Dropdown */}
@@ -163,40 +138,29 @@ const Header = () => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="overflow-hidden border-t border-white/[0.08] px-4 py-4 xl:hidden"
+              className="overflow-hidden border-t border-border px-4 py-4 dark:border-white/[0.08] xl:hidden"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {navLinks.map((link) => {
                   const active = isActive(link.path);
-                  const Icon = link.icon;
                   return (
                     <Link
                       key={link.path}
                       to={link.path}
                       className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         active
-                          ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 font-semibold"
-                          : link.isHighlight
-                          ? "bg-[#FE6F17]/10 text-orange-300 border border-[#FE6F17]/30 font-semibold"
-                          : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                          ? "bg-[#00A0E0]/10 text-[#011B52] border border-[#00A0E0]/30 font-semibold dark:bg-cyan-500/20 dark:text-cyan-200 dark:border-cyan-500/30"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-[#011B52] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                       }`}
                     >
-                      <div className="flex items-center gap-2">
-                        {Icon && <Icon size={14} className="text-cyan-400" />}
-                        <span>{link.label}</span>
-                      </div>
-                      {link.badge && (
-                        <span className="rounded-full bg-[#FE6F17]/20 border border-[#FE6F17]/40 px-2 py-0.5 text-[10px] text-orange-300 font-bold">
-                          {link.badge}
-                        </span>
-                      )}
+                      <span>{link.label}</span>
                     </Link>
                   );
                 })}
               </div>
 
               {/* Mobile CTAs */}
-              <div className="mt-4 flex flex-col sm:flex-row gap-2 border-t border-white/[0.08] pt-3">
+              <div className="mt-4 flex flex-col sm:flex-row gap-2 border-t border-border pt-3 dark:border-white/[0.08]">
                 <Link to="/contact" className="w-full">
                   <button className="btn-brand-primary w-full py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2">
                     <Calendar size={14} />
@@ -207,7 +171,7 @@ const Header = () => {
                   href={businessInfo.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-all"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 py-2.5 text-xs font-bold text-emerald-700 hover:bg-emerald-500/20 transition-all dark:text-emerald-300"
                 >
                   <MessageCircle size={15} />
                   <span>Chat on WhatsApp</span>

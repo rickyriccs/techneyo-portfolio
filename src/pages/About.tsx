@@ -79,7 +79,7 @@ export const About: React.FC = () => {
   const { openProposalModal } = usePersonalization();
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-[#030711] text-white">
+    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
       <PageMeta
         title="Our Story | How We Built a Direct Lead System for Business Owners"
         description={pageDescriptions.about}
@@ -96,22 +96,22 @@ export const About: React.FC = () => {
             <motion.div
               variants={fadeUp}
               custom={0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-xs font-bold uppercase tracking-wider mb-4"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 border border-[#00A0E0]/25 text-xs font-bold uppercase tracking-wider mb-4"
             >
-              <Flame className="w-4 h-4 text-orange-400" />
+              <Flame className="w-4 h-4 text-[#FE6F17]" />
               The Story Behind Techneyo Solutions
             </motion.div>
             <motion.h1
               variants={fadeUp}
               custom={1}
-              className="font-display text-4xl sm:text-6xl font-extrabold leading-tight text-white mb-6"
+              className="font-display text-4xl sm:text-6xl font-extrabold leading-tight text-[#011B52] dark:text-white mb-6"
             >
               We Started Techneyo Because We Were Tired of Seeing Business Owners Get Burned by Useless Web Agencies.
             </motion.h1>
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="max-w-3xl text-lg leading-8 text-white/70"
+              className="max-w-3xl text-lg leading-8 text-muted-foreground dark:text-white/70"
             >
               Fancy digital graphics mean nothing if your phone isn't ringing. Here is our journey of struggle, breakthrough, and how we built a simple lead engine that has helped 100+ business owners get daily enquiries.
             </motion.p>
@@ -136,24 +136,24 @@ export const About: React.FC = () => {
       </section>
 
       {/* Act 1: The Struggle Story */}
-      <section className="py-16 bg-white/[0.02] border-y border-white/10">
+      <section className="py-16 bg-slate-50/80 border-y border-border dark:bg-white/[0.02] dark:border-white/10">
         <div className="section-container">
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="text-center">
-              <span className="text-xs font-bold text-red-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-rose-600 dark:text-red-400 uppercase tracking-wider block mb-2">
                 Act I: The Frustrating Struggle
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
                 The Hard Truth About Most Digital Agencies
               </h2>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#0b1329]/90 border border-white/10 shadow-2xl space-y-6 text-white/80 leading-relaxed text-base">
+            <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-xl dark:bg-[#0b1329]/90 dark:border-white/10 space-y-6 text-foreground/85 dark:text-white/80 leading-relaxed text-base">
               <p>
                 Years ago, when we started working with local business owners—clinic doctors, shop owners, restaurant founders, and local service providers—we noticed a shocking pattern:
               </p>
-              <blockquote className="p-4 rounded-xl bg-red-500/10 border-l-4 border-red-500 text-white font-medium italic">
-                "Business owners were spending lakhs of rupees on web agencies that spoke complicated technical jargon, took 3 months to deliver a site, and left them with a pretty website that generated <strong className="text-red-300">ZERO phone calls and ZERO WhatsApp messages</strong>."
+              <blockquote className="p-4 rounded-xl bg-rose-500/10 border-l-4 border-rose-500 text-foreground dark:text-white font-medium italic">
+                "Business owners were spending lakhs of rupees on web agencies that spoke complicated technical jargon, took 3 months to deliver a site, and left them with a pretty website that generated <strong className="text-rose-600 dark:text-red-300">ZERO phone calls and ZERO WhatsApp messages</strong>."
               </blockquote>
               <p>
                 Hardworking entrepreneurs were working 14 hours a day, only to watch competitors who simply had a better Google Maps ranking steal their local customers. They felt scammed, frustrated, and convinced that "digital marketing doesn't work for real businesses."
@@ -165,13 +165,13 @@ export const About: React.FC = () => {
               {strugglePoints.map((pt, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3"
+                  className="p-5 rounded-2xl bg-card border border-border shadow-sm dark:bg-white/[0.03] dark:border-white/10 space-y-3"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center font-bold text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 dark:text-red-400 flex items-center justify-center font-bold text-xs">
                     <AlertTriangle className="w-4 h-4" />
                   </div>
-                  <h3 className="font-display font-bold text-white text-base">{pt.title}</h3>
-                  <p className="text-xs text-white/70 leading-relaxed">{pt.desc}</p>
+                  <h3 className="font-display font-bold text-[#011B52] dark:text-white text-base">{pt.title}</h3>
+                  <p className="text-xs text-muted-foreground dark:text-white/70 leading-relaxed">{pt.desc}</p>
                 </div>
               ))}
             </div>
@@ -183,13 +183,13 @@ export const About: React.FC = () => {
       <section className="py-16">
         <div className="section-container max-w-4xl mx-auto space-y-12">
           <div className="text-center">
-            <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider block mb-2">
+            <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block mb-2">
               Act II: The Breakthrough
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
-              We Threw Out the Fluff & Built a Direct Lead System
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
+              We Threw Out the Fluff & Built a Direct Engineering System
             </h2>
-            <p className="text-base text-white/70 mt-3 max-w-2xl mx-auto">
+            <p className="text-base text-muted-foreground dark:text-white/70 mt-3 max-w-2xl mx-auto">
               We realized business owners don't want pretty digital art projects—they want a predictable customer engine. So we built Techneyo around 3 simple rules:
             </p>
           </div>
@@ -198,34 +198,34 @@ export const About: React.FC = () => {
             {breakthroughSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#0b1329]/90 border border-cyan-500/30 shadow-xl space-y-3 relative overflow-hidden"
+                className="p-6 rounded-2xl bg-card border border-[#00A0E0]/30 shadow-md dark:bg-[#0b1329]/90 space-y-3 relative overflow-hidden"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
+                  <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 bg-[#00A0E0]/10 px-2.5 py-1 rounded-full border border-[#00A0E0]/20">
                     {step.step}
                   </span>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-white">{step.title}</h3>
-                <p className="text-xs text-white/70 leading-relaxed">{step.desc}</p>
+                <h3 className="font-display text-lg font-bold text-[#011B52] dark:text-white">{step.title}</h3>
+                <p className="text-xs text-muted-foreground dark:text-white/70 leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
 
-          {/* High-Converting Lead Trigger Box */}
-          <div className="p-8 rounded-2xl bg-gradient-to-r from-cyan-900/40 via-[#0b1329] to-blue-900/40 border border-cyan-500/40 text-center space-y-6 shadow-2xl">
-            <div className="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mx-auto border border-cyan-500/30">
+          {/* High-Converting Trigger Box */}
+          <div className="p-8 rounded-2xl bg-slate-50 border border-[#00A0E0]/30 dark:bg-gradient-to-r dark:from-cyan-900/40 dark:via-[#0b1329] dark:to-blue-900/40 dark:border-cyan-500/40 text-center space-y-6 shadow-xl">
+            <div className="w-12 h-12 rounded-xl bg-[#00A0E0]/15 text-[#0284C7] dark:text-cyan-300 flex items-center justify-center mx-auto border border-[#00A0E0]/30">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider block mb-1">
+              <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block mb-1">
                 Don't Make the Same Expensive Mistakes
               </span>
-              <h3 className="font-display text-2xl sm:text-4xl font-bold text-white">
-                Stop Wasting Money on Agencies That Don't Bring Phone Calls.
+              <h3 className="font-display text-2xl sm:text-4xl font-bold text-[#011B52] dark:text-white">
+                Stop Wasting Money on Agencies That Don't Deliver Quality.
               </h3>
-              <p className="text-sm text-white/70 mt-2 max-w-xl mx-auto">
-                Talk to our senior solution team today. We'll analyze your current online presence and show you how to get daily customer enquiries.
+              <p className="text-sm text-muted-foreground dark:text-white/70 mt-2 max-w-xl mx-auto">
+                Talk to our senior solution team today. We'll analyze your current online presence and map out a clear web & software roadmap.
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-4 pt-2">
@@ -249,22 +249,22 @@ export const About: React.FC = () => {
       </section>
 
       {/* Act 3: Victory & Transformation Stats */}
-      <section className="py-16 bg-white/[0.02] border-t border-white/10">
+      <section className="py-16 bg-slate-50/80 border-t border-border dark:bg-white/[0.02] dark:border-white/10">
         <div className="section-container">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block mb-2">
+            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-2">
               Act III: The Transformation & Victory
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
               Trusted by 100+ Business Owners Worldwide
             </h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#0b1329]/90 border border-white/10 text-center space-y-2">
-                <div className="font-display text-3xl font-extrabold text-white">{stat.value}</div>
-                <p className="text-xs font-semibold text-cyan-300 uppercase tracking-wider">{stat.label}</p>
+              <div key={idx} className="p-6 rounded-2xl bg-card border border-border shadow-sm dark:bg-[#0b1329]/90 dark:border-white/10 text-center space-y-2">
+                <div className="font-display text-3xl font-extrabold text-[#011B52] dark:text-white">{stat.value}</div>
+                <p className="text-xs font-semibold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -272,13 +272,13 @@ export const About: React.FC = () => {
       </section>
 
       {/* Final Call to Action */}
-      <section className="py-16 bg-gradient-to-r from-cyan-900/30 via-[#0b1329] to-blue-900/30 border-t border-white/10 text-center">
+      <section className="py-16 bg-slate-50 border-t border-border dark:bg-gradient-to-r dark:from-cyan-900/30 dark:via-[#0b1329] dark:to-blue-900/30 dark:border-white/10 text-center">
         <div className="section-container max-w-3xl mx-auto space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
-            Ready to Build a Real Customer Lead Engine?
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
+            Ready to Build a Fast, Trustworthy Digital Presence?
           </h2>
-          <p className="text-base text-white/70">
-            Join 100+ growing businesses that rely on Techneyo Solutions for daily phone calls and WhatsApp orders.
+          <p className="text-base text-muted-foreground dark:text-white/70">
+            Join 100+ growing businesses that rely on Techneyo Solutions for custom websites, software, and mobile apps.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <button

@@ -41,8 +41,8 @@ const Contact = () => {
   const navigate = useNavigate();
   const { currency } = useCurrency();
   const fieldClass =
-    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-white outline-none transition-all duration-200 placeholder:text-white/30 focus:border-cyan-400 focus:bg-white/[0.08] focus:ring-2 focus:ring-cyan-500/20";
-  const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-cyan-300";
+    "w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/60 focus:border-[#00A0E0] focus:ring-2 focus:ring-[#00A0E0]/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/30 dark:focus:border-cyan-400 dark:focus:bg-white/[0.08]";
+  const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300";
 
   const [formMountTime] = useState<number>(Date.now());
   const [form, setForm] = useState({
@@ -129,7 +129,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-[#030711] text-white">
+    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
       <PageMeta
         title="Get Free Strategy Consultation & Custom Proposal | Techneyo Solutions"
         description="Contact Techneyo Solutions for high-converting websites, custom mobile apps, Google & Meta lead campaigns, local SEO rankings, and WhatsApp lead automation."
@@ -146,7 +146,7 @@ const Contact = () => {
             <motion.div
               variants={fadeUp}
               custom={0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-xs font-bold uppercase tracking-wider mb-4"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 border border-[#00A0E0]/25 text-xs font-bold uppercase tracking-wider mb-4"
             >
               <Sparkles className="w-3.5 h-3.5" />
               1-on-1 Growth Consultation & Proposal
@@ -154,14 +154,14 @@ const Contact = () => {
             <motion.h1
               variants={fadeUp}
               custom={1}
-              className="mb-6 font-display text-4xl sm:text-6xl font-extrabold leading-tight text-white"
+              className="mb-6 font-display text-4xl sm:text-6xl font-extrabold leading-tight text-[#011B52] dark:text-white"
             >
               Get a Customized Growth Proposal & Direct Lead Strategy
             </motion.h1>
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="max-w-2xl text-lg leading-8 text-white/70"
+              className="max-w-2xl text-lg leading-8 text-muted-foreground dark:text-white/70"
             >
               Stop wasting money on agencies that don't bring phone calls. Tell us about your business, and our senior growth team will craft a clear plan to bring you daily customer enquiries.
             </motion.p>
@@ -179,13 +179,13 @@ const Contact = () => {
         <div className="section-container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid lg:grid-cols-5 gap-10">
             {/* Form */}
-            <motion.div variants={fadeUp} custom={0} className="premium-card lg:col-span-3 p-6 sm:p-8 rounded-2xl bg-[#0b1329]/90 border border-white/10 shadow-2xl">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <motion.div variants={fadeUp} custom={0} className="premium-card lg:col-span-3 p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-xl dark:bg-[#0b1329]/90 dark:border-white/10 dark:shadow-2xl">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-border dark:border-white/10">
                 <div>
-                  <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block">
                     Instant AI Lead Diagnostic
                   </span>
-                  <h2 className="font-display text-2xl font-bold text-white">Service Enquiry & Proposal Request</h2>
+                  <h2 className="font-display text-2xl font-bold text-[#011B52] dark:text-white">Service Enquiry & Proposal Request</h2>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-300 flex items-center justify-center font-bold">
                   <Send size={18} />

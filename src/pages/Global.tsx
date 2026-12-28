@@ -121,7 +121,7 @@ export default function Global() {
         schema={organizationSchema}
       />
 
-      <div className="relative min-h-screen bg-[#030711] pt-24 pb-20 text-white selection:bg-cyan-500/30 selection:text-cyan-200">
+      <div className="public-premium relative min-h-screen bg-background pt-24 pb-20 text-foreground selection:bg-[#00A0E0]/20">
         {/* Glow Backgrounds */}
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-cyan-600/10 blur-[140px]" />
         <div className="pointer-events-none absolute top-1/3 -right-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[150px]" />
@@ -144,10 +144,10 @@ export default function Global() {
               animate="visible"
               variants={fadeUp}
               custom={1}
-              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]"
+              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#011B52] dark:text-white max-w-4xl mx-auto leading-[1.08]"
             >
               Silicon Valley Code Quality. <br />
-              <span className="text-gradient">70% Cost Advantage.</span>
+              <span className="brand-gradient-cyan">70% Cost Advantage.</span>
             </motion.h1>
 
             <motion.p
@@ -155,7 +155,7 @@ export default function Global() {
               animate="visible"
               variants={fadeUp}
               custom={2}
-              className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed"
+              className="text-base sm:text-lg text-muted-foreground dark:text-gray-300 max-w-3xl mx-auto leading-relaxed"
             >
               Scale your engineering velocity with dedicated senior developers in India. We work directly inside your Slack, Jira, and GitHub repositories with 4–8 hours of daily real-time timezone overlap.
             </motion.p>

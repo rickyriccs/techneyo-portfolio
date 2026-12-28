@@ -1,8 +1,8 @@
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface MagneticButtonProps extends HTMLMotionProps<"button"> {
   children: React.ReactNode;
   className?: string;
   strength?: number; // 0 to 1 pull strength
@@ -41,7 +41,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       case "secondary":
         return "btn-brand-secondary";
       case "ghost":
-        return "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/10";
+        return "bg-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-transparent hover:border-border dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] dark:hover:border-white/10";
       default:
         return "btn-brand-primary";
     }
@@ -61,7 +61,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         getVariantStyles(),
         className
       )}
-      {...(props as any)}
+      {...props}
     >
       {children}
     </motion.button>

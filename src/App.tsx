@@ -3,6 +3,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { ThemeProvider } from "next-themes";
+import { MotionConfig } from "framer-motion";
 import { AdminAuthProvider } from "@/lib/admin-auth";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -22,6 +24,8 @@ import Resources from "./pages/Resources";
 import ResourcePost from "./pages/ResourcePost";
 import CompanyProfile from "./pages/CompanyProfile";
 import Portfolio from "./pages/Portfolio";
+import CaseStudies from "./pages/CaseStudies";
+import CaseStudyDetail from "./pages/CaseStudyDetail";
 import ThankYou from "./pages/ThankYou";
 import NotFound from "./pages/NotFound";
 import AnalyticsRouteTracker from "./components/AnalyticsRouteTracker";
@@ -33,6 +37,7 @@ import AdminLogs from "./pages/admin/AdminLogs";
 import AdminSettings from "./pages/admin/AdminSettings";
 import AdminServices from "./pages/admin/AdminServices";
 import AdminPortfolio from "./pages/admin/AdminPortfolio";
+import AdminCaseStudies from "./pages/admin/AdminCaseStudies";
 import AdminOffers from "./pages/admin/AdminOffers";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -95,6 +100,8 @@ const AppRoutes = () => {
           <Route path="/tools" element={<Tools />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
           <Route path="/techneyo-portfolio" element={<Portfolio />} />
           <Route path="/website-development-company-ludhiana" element={<LocalSeoPage />} />
           <Route path="/resources" element={<Resources />} />
@@ -121,6 +128,7 @@ const AppRoutes = () => {
               <Route path="packages" element={<AdminResourceList type="packages" />} />
               <Route path="tools" element={<AdminResourceList type="tools" />} />
               <Route path="portfolio" element={<AdminPortfolio />} />
+              <Route path="case-studies" element={<AdminCaseStudies />} />
               <Route path="logs" element={<AdminLogs />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
@@ -136,23 +144,32 @@ const AppRoutes = () => {
 };
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <AdminAuthProvider>
-        <PersonalizationProvider>
-          <CurrencyProvider>
-            <BrowserRouter>
-              <ScrollToTop />
-              <AnalyticsRouteTracker />
-              <AppRoutes />
-            </BrowserRouter>
-          </CurrencyProvider>
-        </PersonalizationProvider>
-      </AdminAuthProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ThemeProvider
+    attribute="class"
+    defaultTheme="light"
+    enableSystem={false}
+    storageKey="techneyo-theme"
+  >
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <AdminAuthProvider>
+            <PersonalizationProvider>
+              <CurrencyProvider>
+                <BrowserRouter>
+                  <ScrollToTop />
+                  <AnalyticsRouteTracker />
+                  <AppRoutes />
+                </BrowserRouter>
+              </CurrencyProvider>
+            </PersonalizationProvider>
+          </AdminAuthProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </MotionConfig>
+  </ThemeProvider>
 );
 
 export default App;

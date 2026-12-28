@@ -48,8 +48,8 @@ export const GlassCard: React.FC<GlassCardProps> = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "relative rounded-2xl border border-white/[0.08] bg-[#06122B]/70 backdrop-blur-xl transition-all duration-300",
-        interactive && "hover:border-white/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]",
+        "relative rounded-2xl border border-border/90 bg-card/90 backdrop-blur-xl shadow-sm transition-all duration-300 dark:border-white/[0.08] dark:bg-[#06122B]/70",
+        interactive && "hover:border-[#00A0E0]/35 hover:shadow-md dark:hover:border-white/20 dark:hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]",
         className
       )}
       {...props}
