@@ -7,7 +7,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-// Load environment
+// Load environment (supports APP_ENV=staging -> .env.staging, then .env.local, then .env)
+if (process.env.APP_ENV) {
+  dotenv.config({ path: path.resolve(rootDir, `.env.${process.env.APP_ENV}`), override: true });
+}
 dotenv.config({ path: path.resolve(rootDir, ".env.local") });
 dotenv.config({ path: path.resolve(rootDir, ".env") });
 

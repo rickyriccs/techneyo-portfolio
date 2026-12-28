@@ -214,6 +214,7 @@ $ALLOWED_TABLES = [
     'digital_tools',
     'blogs',
     'portfolio_clients',
+    'case_studies',
     'contact_enquiries',
     'offer_bookings',
     'analytics_events',

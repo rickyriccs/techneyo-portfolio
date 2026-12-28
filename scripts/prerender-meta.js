@@ -216,6 +216,25 @@ function runPrerender() {
   fs.writeFileSync(indexPath, rootHtml, "utf-8");
 
   console.log(`🎉 All ${pages.length} static routes successfully pre-rendered into dist/!`);
+
+  const appEnv = process.env.APP_ENV;
+  if (appEnv === "staging" || appEnv === "development") {
+    const robotsTarget = path.join(distPath, "robots.txt");
+    fs.writeFileSync(robotsTarget, "User-agent: *\nDisallow: /\n", "utf-8");
+    console.log(`🔒 Generated Disallow-all dist/robots.txt for ${appEnv} environment`);
+  } else {
+    console.log("🌐 Keeping production allow rules in dist/robots.txt");
+  }
+
+  if (appEnv) {
+    const envSource = path.resolve(__dirname, `../.env.${appEnv}`);
+    const envTarget = path.join(distPath, ".env");
+    if (fs.existsSync(envSource)) {
+      fs.copyFileSync(envSource, envTarget);
+      fs.chmodSync(envTarget, 0o600);
+      console.log(`✅ Copied .env.${appEnv} -> dist/.env`);
+    }
+  }
 }
 
 runPrerender();

@@ -16,7 +16,11 @@ import { seoMetaMiddleware } from "./middleware/seo-meta.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Load .env.local first, fallback to .env
+// Load .env.<APP_ENV> if set (e.g. .env.staging), then .env.local, then .env
+const activeEnv = process.env.APP_ENV || (process.env.NODE_ENV === "staging" ? "staging" : "");
+if (activeEnv) {
+  dotenv.config({ path: path.resolve(__dirname, `../.env.${activeEnv}`) });
+}
 dotenv.config({ path: path.resolve(__dirname, "../.env.local") });
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 

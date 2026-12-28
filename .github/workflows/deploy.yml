@@ -1,9 +1,10 @@
 name: Deploy React Production to Hostinger
 
 on:
-  push:
-    branches:
-      - production
+  # Auto-deploy temporarily blocked; use manual workflow_dispatch when ready
+  # push:
+  #   branches:
+  #     - production
   workflow_dispatch:
 
 jobs:

@@ -5,7 +5,17 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Load environment variables from .env.local first, then .env
+// Load environment variables from .env.<APP_ENV> first (with override), then .env.local, then .env
+const activeEnv =
+  process.env.APP_ENV ||
+  (process.env.NODE_ENV === "staging"
+    ? "staging"
+    : process.env.NODE_ENV === "production"
+    ? "production"
+    : "");
+if (activeEnv) {
+  dotenv.config({ path: path.resolve(__dirname, `../.env.${activeEnv}`), override: true });
+}
 dotenv.config({ path: path.resolve(__dirname, "../.env.local") });
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
