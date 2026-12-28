@@ -69,11 +69,11 @@ const CaseStudyDetail = () => {
             The requested case study could not be found or has been unpublished.
           </p>
           <Link
-            to="/case-studies"
+            to="/portfolio"
             className="btn-brand-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
           >
             <ArrowLeft size={15} />
-            <span>Back to All Case Studies</span>
+            <span>Back to Portfolio</span>
           </Link>
         </div>
       </div>
@@ -93,11 +93,11 @@ const CaseStudyDetail = () => {
         <div className="premium-grid-bg" aria-hidden="true" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
           <Link
-            to="/case-studies"
+            to="/portfolio"
             className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-[#00A0E0] transition-colors mb-6"
           >
             <ArrowLeft size={14} />
-            <span>All Case Studies</span>
+            <span>Back to Portfolio</span>
           </Link>
 
           <motion.div

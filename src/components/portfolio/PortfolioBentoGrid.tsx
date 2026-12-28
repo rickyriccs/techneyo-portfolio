@@ -109,7 +109,7 @@ export const PortfolioBentoGrid: React.FC<PortfolioBentoGridProps> = ({
 
           {featuredOnly && (
             <Link
-              to="/case-studies"
+              to="/portfolio"
               className="btn-brand-secondary inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
             >
               <span>View All Case Studies</span>
@@ -254,7 +254,7 @@ export const PortfolioBentoGrid: React.FC<PortfolioBentoGridProps> = ({
         {featuredOnly && (
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/case-studies"
+              to="/portfolio"
               className="btn-brand-primary rounded-xl px-6 py-3 text-sm font-bold inline-flex items-center gap-2 shadow-brand-orange"
             >
               <Sparkles size={15} />

@@ -23,7 +23,6 @@ import LocalSeoPage from "./pages/LocalSeoPage";
 import Resources from "./pages/Resources";
 import ResourcePost from "./pages/ResourcePost";
 import CompanyProfile from "./pages/CompanyProfile";
-import Portfolio from "./pages/Portfolio";
 import CaseStudies from "./pages/CaseStudies";
 import CaseStudyDetail from "./pages/CaseStudyDetail";
 import ThankYou from "./pages/ThankYou";
@@ -99,10 +98,10 @@ const AppRoutes = () => {
           <Route path="/hire-developers-india" element={<Navigate to="/global" replace />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/portfolio" element={<CaseStudies />} />
+          <Route path="/case-studies" element={<Navigate to="/portfolio" replace />} />
           <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
-          <Route path="/techneyo-portfolio" element={<Portfolio />} />
+          <Route path="/techneyo-portfolio" element={<Navigate to="/portfolio" replace />} />
           <Route path="/website-development-company-ludhiana" element={<LocalSeoPage />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/resources/:slug" element={<ResourcePost />} />

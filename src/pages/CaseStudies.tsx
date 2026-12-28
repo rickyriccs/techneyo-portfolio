@@ -9,9 +9,9 @@ const CaseStudies = () => {
   return (
     <div className="public-premium min-h-screen overflow-x-hidden bg-background text-foreground">
       <PageMeta
-        title="Case Studies & Selected Work | Techneyo Solutions"
+        title="Portfolio & Case Studies | Techneyo Solutions"
         description="Explore verified web development, custom SaaS, mobile app, and API automation case studies built by Techneyo Solutions."
-        canonical="/case-studies"
+        canonical="/portfolio"
         schema={graphSchema(organizationSchema)}
       />
 
