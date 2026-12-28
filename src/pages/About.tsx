@@ -1,298 +1,193 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
-  Heart,
-  MapPin,
-  Target,
-  Users,
-  Workflow,
-  Zap,
-  Sparkles,
-  MessageCircle,
-  PhoneCall,
-  Flame,
+  Calendar,
   CheckCircle2,
-  TrendingUp,
+  Code2,
+  Compass,
   ShieldCheck,
-  HelpCircle,
-  AlertTriangle,
-  Award,
+  Sparkles,
+  Zap,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
-import { businessInfo, pageDescriptions } from "@/lib/business-info";
+import { pageDescriptions } from "@/lib/business-info";
 import { organizationSchema } from "@/lib/schema";
-import { usePersonalization } from "@/context/PersonalizationContext";
+import { DeliveryPipelineInfographic } from "@/components/infographics/DeliveryPipelineInfographic";
+import { TechStackMarquee } from "@/components/hero/TechStackMarquee";
+import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
+const studioMetrics = [
+  { value: "50+", label: "Products Shipped" },
+  { value: "99/100", label: "Avg. Speed Score" },
+  { value: "96%", label: "Client Retention" },
+  { value: "100%", label: "IP Ownership" },
+];
 
-const strugglePoints = [
+const principles = [
   {
-    title: "1. The 'Pretty Website' Trap",
-    desc: "Paying ₹25,000 to ₹50,000 to agencies who delivered pretty graphics and technical jargon, but ZERO phone calls or customer messages.",
+    step: "01",
+    icon: Compass,
+    title: "Milestone Design Sign-Off",
+    desc: "We never ask you to trust a black box. You review interactive wireframes, typography, and motion specs before full-stack engineering begins.",
+    highlights: ["Interactive Figma prototypes", "Light & Dark contrast checks"],
   },
   {
-    title: "2. Working 14 Hours & Losing to Competitors",
-    desc: "Working hard every day, only to watch local competitors with better Google Map rankings steal nearby customers.",
+    step: "02",
+    icon: Zap,
+    title: "Sub-Second Engineering",
+    desc: "Every website, SaaS dashboard, and mobile app is engineered for 95+ Core Web Vitals, clean modular architecture, and zero layout clutter.",
+    highlights: ["GPU-composited animations", "Mobile-first responsive parity"],
   },
   {
-    title: "3. Confusing Tech Jargon & Slow Delivery",
-    desc: "Agencies talking about 'database schemas & API frameworks' instead of focusing on what business owners actually need: Daily Leads.",
+    step: "03",
+    icon: ShieldCheck,
+    title: "Transparent Code & Support",
+    desc: "You get clean Git repositories, plain-English communication, and day-one intellectual property ownership with ongoing post-launch care.",
+    highlights: ["100% Day-One IP transfer", "Dedicated post-launch support"],
   },
 ];
 
-const breakthroughSteps = [
-  {
-    step: "Step 1",
-    title: "Google Map #1 Dominance",
-    desc: "Optimizing local search so nearby buyers searching for your service find your business at the very top.",
-  },
-  {
-    step: "Step 2",
-    title: "High-Trust Mobile Website",
-    desc: "Clean, ultra-fast website that explains your services clearly so visitors instantly trust your business.",
-  },
-  {
-    step: "Step 3",
-    title: "1-Tap WhatsApp Lead Engine",
-    desc: "Direct WhatsApp & call buttons that convert website visitors into live enquiries on your phone 24/7.",
-  },
-];
-
-const stats = [
-  { value: "100+", label: "Businesses Transformed" },
-  { value: "10,000+", label: "Customer Enquiries Delivered" },
-  { value: "48 Hours", label: "Fast Campaign Launch" },
-  { value: "98%", label: "Client Satisfaction" },
-];
-
-export const About: React.FC = () => {
-  const { openProposalModal } = usePersonalization();
-
+const About = () => {
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
+    <div className="public-premium min-h-screen overflow-x-hidden bg-background text-foreground">
       <PageMeta
-        title="Our Story | How We Built a Direct Lead System for Business Owners"
+        title="About Techneyo Solutions | Web Development & Software Studio"
         description={pageDescriptions.about}
         canonicalPath="/about"
         schema={organizationSchema}
       />
 
-      {/* Hero Section */}
-      <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
-        <div className="section-container relative z-10">
-          <motion.div initial="hidden" animate="visible" className="max-w-4xl">
-            <motion.div
-              variants={fadeUp}
-              custom={0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 border border-[#00A0E0]/25 text-xs font-bold uppercase tracking-wider mb-4"
-            >
-              <Flame className="w-4 h-4 text-[#FE6F17]" />
-              The Story Behind Techneyo Solutions
-            </motion.div>
-            <motion.h1
-              variants={fadeUp}
-              custom={1}
-              className="font-display text-4xl sm:text-6xl font-extrabold leading-tight text-[#011B52] dark:text-white mb-6"
-            >
-              We Started Techneyo Because We Were Tired of Seeing Business Owners Get Burned by Useless Web Agencies.
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              custom={2}
-              className="max-w-3xl text-lg leading-8 text-muted-foreground dark:text-white/70"
-            >
-              Fancy digital graphics mean nothing if your phone isn't ringing. Here is our journey of struggle, breakthrough, and how we built a simple lead engine that has helped 100+ business owners get daily enquiries.
-            </motion.p>
-            <motion.div variants={fadeUp} custom={3} className="mt-8 flex flex-wrap gap-4">
-              <button
-                onClick={() => openProposalModal()}
-                className="premium-btn premium-btn-primary flex items-center gap-2 text-base px-6 py-3.5"
+      {/* 1. CLEAN SWISS-TECH HERO */}
+      <section className="premium-hero relative pt-32 pb-12 sm:pt-36 sm:pb-16">
+        <div className="premium-grid-bg" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="max-w-3xl space-y-5"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
+              <Sparkles size={13} className="text-[#FE6F17]" />
+              <span>About Techneyo Solutions</span>
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#011B52] dark:text-white leading-[1.08]">
+              An Engineering & Design Studio Built on{" "}
+              <span className="brand-gradient-text">Clarity and Craft</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed max-w-2xl">
+              We founded Techneyo to replace cluttered, slow websites and opaque agency timelines with crisp interactive interfaces, custom web software, and milestone-verified delivery.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link to="/portfolio">
+                <MagneticButton variant="primary" className="px-6 py-3.5 text-sm font-bold shadow-brand-orange">
+                  <span>Explore Case Studies</span>
+                  <ArrowRight size={15} />
+                </MagneticButton>
+              </Link>
+              <Link
+                to="/contact"
+                className="btn-brand-secondary rounded-xl px-5 py-3.5 text-sm font-bold inline-flex items-center gap-2"
               >
-                <Sparkles size={18} /> Get Custom Proposal <ArrowRight size={18} />
-              </button>
-              <a
-                href={businessInfo.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="premium-btn premium-btn-ghost flex items-center gap-2 text-base px-6 py-3.5"
-              >
-                <MessageCircle size={18} /> WhatsApp Free Strategy Call
-              </a>
-            </motion.div>
+                <Calendar size={15} className="text-[#00A0E0]" />
+                <span>Book Discovery Call</span>
+              </Link>
+            </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Act 1: The Struggle Story */}
-      <section className="py-16 bg-slate-50/80 border-y border-border dark:bg-white/[0.02] dark:border-white/10">
-        <div className="section-container">
-          <div className="max-w-4xl mx-auto space-y-12">
-            <div className="text-center">
-              <span className="text-xs font-bold text-rose-600 dark:text-red-400 uppercase tracking-wider block mb-2">
-                Act I: The Frustrating Struggle
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
-                The Hard Truth About Most Digital Agencies
-              </h2>
-            </div>
-
-            <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-xl dark:bg-[#0b1329]/90 dark:border-white/10 space-y-6 text-foreground/85 dark:text-white/80 leading-relaxed text-base">
-              <p>
-                Years ago, when we started working with local business owners—clinic doctors, shop owners, restaurant founders, and local service providers—we noticed a shocking pattern:
-              </p>
-              <blockquote className="p-4 rounded-xl bg-rose-500/10 border-l-4 border-rose-500 text-foreground dark:text-white font-medium italic">
-                "Business owners were spending lakhs of rupees on web agencies that spoke complicated technical jargon, took 3 months to deliver a site, and left them with a pretty website that generated <strong className="text-rose-600 dark:text-red-300">ZERO phone calls and ZERO WhatsApp messages</strong>."
-              </blockquote>
-              <p>
-                Hardworking entrepreneurs were working 14 hours a day, only to watch competitors who simply had a better Google Maps ranking steal their local customers. They felt scammed, frustrated, and convinced that "digital marketing doesn't work for real businesses."
-              </p>
-            </div>
-
-            {/* 3 Struggle Cards */}
-            <div className="grid gap-6 md:grid-cols-3">
-              {strugglePoints.map((pt, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 rounded-2xl bg-card border border-border shadow-sm dark:bg-white/[0.03] dark:border-white/10 space-y-3"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 dark:text-red-400 flex items-center justify-center font-bold text-xs">
-                    <AlertTriangle className="w-4 h-4" />
-                  </div>
-                  <h3 className="font-display font-bold text-[#011B52] dark:text-white text-base">{pt.title}</h3>
-                  <p className="text-xs text-muted-foreground dark:text-white/70 leading-relaxed">{pt.desc}</p>
-                </div>
-              ))}
-            </div>
+          {/* Verified Metrics Bar */}
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-border bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#06122B]/75">
+            {studioMetrics.map((m) => (
+              <div key={m.label} className="text-center px-2 py-1">
+                <p className="font-mono text-2xl sm:text-3xl font-bold text-[#011B52] dark:text-white">
+                  {m.value}
+                </p>
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {m.label}
+                </p>
+              </div>
+            ))}
           </div>
+
+          <TechStackMarquee />
         </div>
       </section>
 
-      {/* Act 2: The Turning Point & Breakthrough */}
-      <section className="py-16">
-        <div className="section-container max-w-4xl mx-auto space-y-12">
-          <div className="text-center">
-            <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block mb-2">
-              Act II: The Breakthrough
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
-              We Threw Out the Fluff & Built a Direct Engineering System
+      {/* 2. STUDIO PRINCIPLES */}
+      <section className="py-16 sm:py-24 border-y border-border bg-slate-50/60 dark:border-white/10 dark:bg-white/[0.01]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
+              <Code2 size={13} />
+              <span>How We Operate</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#011B52] dark:text-white">
+              Three Standards We Never Compromise
             </h2>
-            <p className="text-base text-muted-foreground dark:text-white/70 mt-3 max-w-2xl mx-auto">
-              We realized business owners don't want pretty digital art projects—they want a predictable customer engine. So we built Techneyo around 3 simple rules:
+            <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-300">
+              Clients stay with us because every design decision and line of code is visible, testable, and built for long-term scale.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {breakthroughSteps.map((step, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-card border border-[#00A0E0]/30 shadow-md dark:bg-[#0b1329]/90 space-y-3 relative overflow-hidden"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 bg-[#00A0E0]/10 px-2.5 py-1 rounded-full border border-[#00A0E0]/20">
-                    {step.step}
-                  </span>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                </div>
-                <h3 className="font-display text-lg font-bold text-[#011B52] dark:text-white">{step.title}</h3>
-                <p className="text-xs text-muted-foreground dark:text-white/70 leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {principles.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.step}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ delay: idx * 0.08, duration: 0.35 }}
+                  whileHover={{ y: -4 }}
+                  className="flex flex-col justify-between rounded-3xl border border-border bg-card p-6 sm:p-7 shadow-sm transition-all hover:border-[#00A0E0]/45 hover:shadow-lg dark:border-white/10 dark:bg-[#06122B]/80"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00A0E0]/25 bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300">
+                        <Icon size={20} />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-muted-foreground">
+                        {item.step}
+                      </span>
+                    </div>
 
-          {/* High-Converting Trigger Box */}
-          <div className="p-8 rounded-2xl bg-slate-50 border border-[#00A0E0]/30 dark:bg-gradient-to-r dark:from-cyan-900/40 dark:via-[#0b1329] dark:to-blue-900/40 dark:border-cyan-500/40 text-center space-y-6 shadow-xl">
-            <div className="w-12 h-12 rounded-xl bg-[#00A0E0]/15 text-[#0284C7] dark:text-cyan-300 flex items-center justify-center mx-auto border border-[#00A0E0]/30">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block mb-1">
-                Don't Make the Same Expensive Mistakes
-              </span>
-              <h3 className="font-display text-2xl sm:text-4xl font-bold text-[#011B52] dark:text-white">
-                Stop Wasting Money on Agencies That Don't Deliver Quality.
-              </h3>
-              <p className="text-sm text-muted-foreground dark:text-white/70 mt-2 max-w-xl mx-auto">
-                Talk to our senior solution team today. We'll analyze your current online presence and map out a clear web & software roadmap.
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-4 pt-2">
-              <button
-                onClick={() => openProposalModal()}
-                className="premium-btn premium-btn-primary flex items-center gap-2 text-base px-8 py-3.5"
-              >
-                <Sparkles size={18} /> Get Free Custom AI Proposal <ArrowRight size={18} />
-              </button>
-              <a
-                href={businessInfo.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="premium-btn premium-btn-ghost flex items-center gap-2 text-base px-8 py-3.5"
-              >
-                <MessageCircle size={18} /> WhatsApp Free Founder Call
-              </a>
-            </div>
+                    <h3 className="font-display text-xl font-bold text-[#011B52] dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-border dark:border-white/10 space-y-2">
+                    {item.highlights.map((h) => (
+                      <div
+                        key={h}
+                        className="flex items-center gap-2 text-xs font-medium text-foreground/85 dark:text-slate-200"
+                      >
+                        <CheckCircle2 size={14} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Act 3: Victory & Transformation Stats */}
-      <section className="py-16 bg-slate-50/80 border-t border-border dark:bg-white/[0.02] dark:border-white/10">
-        <div className="section-container">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-2">
-              Act III: The Transformation & Victory
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
-              Trusted by 100+ Business Owners Worldwide
-            </h2>
-          </div>
+      {/* 3. INTERACTIVE DELIVERY PIPELINE */}
+      <DeliveryPipelineInfographic />
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-card border border-border shadow-sm dark:bg-[#0b1329]/90 dark:border-white/10 text-center space-y-2">
-                <div className="font-display text-3xl font-extrabold text-[#011B52] dark:text-white">{stat.value}</div>
-                <p className="text-xs font-semibold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Final Call to Action */}
-      <section className="py-16 bg-slate-50 border-t border-border dark:bg-gradient-to-r dark:from-cyan-900/30 dark:via-[#0b1329] dark:to-blue-900/30 dark:border-white/10 text-center">
-        <div className="section-container max-w-3xl mx-auto space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#011B52] dark:text-white">
-            Ready to Build a Fast, Trustworthy Digital Presence?
-          </h2>
-          <p className="text-base text-muted-foreground dark:text-white/70">
-            Join 100+ growing businesses that rely on Techneyo Solutions for custom websites, software, and mobile apps.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <button
-              onClick={() => openProposalModal()}
-              className="premium-btn premium-btn-primary flex items-center gap-2 text-base px-8 py-4"
-            >
-              <Sparkles size={20} /> Build My Custom Business Offer <ArrowRight size={20} />
-            </button>
-            <a href="tel:+919988773122" className="premium-btn premium-btn-ghost flex items-center gap-2 text-base px-8 py-4">
-              <PhoneCall size={18} /> Call +91 99887 73122
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* 4. CLOSING CTA */}
+      <ClosingCtaSection />
     </div>
   );
 };

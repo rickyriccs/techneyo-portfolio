@@ -1,7 +1,18 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  MessageCircle,
+  Send,
+  Sparkles,
+  ShieldCheck,
+  ArrowRight,
+  Lock,
+} from "lucide-react";
 import { createContactEnquiry } from "@/lib/contact-enquiries";
 import PageMeta from "@/components/PageMeta";
 import { businessInfo, pageDescriptions } from "@/lib/business-info";
@@ -10,39 +21,32 @@ import { trackEvent } from "@/lib/analytics";
 import { setLeadContext } from "@/lib/utm";
 import { useCurrency } from "@/context/CurrencyContext";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
-
 const contactInfo = [
   { icon: Phone, title: "Call / WhatsApp Direct", detail: businessInfo.phoneDisplay, href: businessInfo.phoneHref },
   { icon: Mail, title: "Official Email", detail: businessInfo.email, href: `mailto:${businessInfo.email}` },
-  { icon: MapPin, title: "Primary Service Area", detail: `${businessInfo.location} | Serving Nationwide & Worldwide`, href: businessInfo.website },
-  { icon: Clock, title: "Business Support Hours", detail: "Mon - Sat: 11:00 AM - 7:00 PM" },
+  { icon: MapPin, title: "Service Coverage", detail: `${businessInfo.location} | Serving Global Clients`, href: businessInfo.website },
+  { icon: Clock, title: "Support Hours (IST)", detail: "Mon - Sat: 11:00 AM - 7:00 PM" },
 ];
 
 const needOptions = [
-  "High-Converting Website & Web App",
-  "Google Map #1 Ranking & Local Leads",
+  "Custom Website & UI/UX Design",
+  "Custom Web App / SaaS / CRM Dashboard",
   "Mobile App Development (iOS & Android)",
-  "Paid Ads (Google & Meta Lead Campaigns)",
-  "Social Media & Video Reels Branding",
-  "24/7 WhatsApp Lead Automation",
-  "Full IT & Growth Suite",
-  "Not Sure - Need Free Founder Guidance",
+  "API Integration & AI Workflow Software",
+  "Existing Website Redesign & Speed Optimization",
+  "Full Digital Product Suite",
+  "Not Sure - Need Architecture Guidance",
 ];
 
 const Contact = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { currency } = useCurrency();
+
   const fieldClass =
-    "w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/60 focus:border-[#00A0E0] focus:ring-2 focus:ring-[#00A0E0]/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/30 dark:focus:border-cyan-400 dark:focus:bg-white/[0.08]";
-  const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300";
+    "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/60 focus:border-[#00A0E0] focus:ring-2 focus:ring-[#00A0E0]/20 dark:border-white/10 dark:bg-[#020817]/70 dark:text-white dark:placeholder:text-white/30";
+  const labelClass =
+    "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#011B52] dark:text-cyan-300";
 
   const [formMountTime] = useState<number>(Date.now());
   const [form, setForm] = useState({
@@ -54,7 +58,6 @@ const Contact = () => {
     state: "",
     businessType: "",
     hasWebsite: "",
-    hasGoogleProfile: "",
     need: "",
     budgetRange: "",
     message: "",
@@ -63,6 +66,20 @@ const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const prefillService = searchParams.get("service");
+    const prefillProject = searchParams.get("project");
+    if (prefillService || prefillProject) {
+      setForm((prev) => ({
+        ...prev,
+        need: prev.need || prefillService || "Custom Website & UI/UX Design",
+        message:
+          prev.message ||
+          (prefillProject ? `Interested in building a project similar to: ${prefillProject}` : ""),
+      }));
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,8 +100,9 @@ const Contact = () => {
           form.message,
           form.businessType ? `Business Category: ${form.businessType}` : "",
           form.hasWebsite ? `Has Existing Website: ${form.hasWebsite}` : "",
-          form.hasGoogleProfile ? `Has Google Profile: ${form.hasGoogleProfile}` : "",
-        ].filter(Boolean).join("\n"),
+        ]
+          .filter(Boolean)
+          .join("\n"),
         sourcePage: "/contact",
         serviceInterested: form.need,
         website_url: form.honeypot,
@@ -104,6 +122,7 @@ const Contact = () => {
         source_page_url: window.location.href,
       });
       setSubmitted(true);
+      const selectedNeed = form.need || "general";
       setForm({
         name: "",
         businessName: "",
@@ -113,99 +132,99 @@ const Contact = () => {
         state: "",
         businessType: "",
         hasWebsite: "",
-        hasGoogleProfile: "",
         need: "",
         budgetRange: "",
         message: "",
         honeypot: "",
       });
-      navigate(`/thank-you?service=${encodeURIComponent(form.need || "general")}`, { replace: false });
+      navigate(`/thank-you?service=${encodeURIComponent(selectedNeed)}`, { replace: false });
     } catch (error) {
       console.error("Contact enquiry submission failed", error);
-      setSubmitError("We could not save your enquiry right now. Please try again or message us on WhatsApp.");
+      setSubmitError("We could not save your request right now. Please try again or message us on WhatsApp.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden bg-background text-foreground">
+    <div className="public-premium min-h-screen overflow-x-hidden bg-background text-foreground">
       <PageMeta
-        title="Get Free Strategy Consultation & Custom Proposal | Techneyo Solutions"
-        description="Contact Techneyo Solutions for high-converting websites, custom mobile apps, Google & Meta lead campaigns, local SEO rankings, and WhatsApp lead automation."
+        title="Start a Project | Book Discovery Call | Techneyo Solutions"
+        description={pageDescriptions.contact}
         canonicalPath="/contact"
         schema={organizationSchema}
       />
 
-      {/* Hero */}
-      <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
-        <div className="section-container relative z-10">
-          <motion.div initial="hidden" animate="visible" className="max-w-3xl">
-            <motion.div
-              variants={fadeUp}
-              custom={0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 border border-[#00A0E0]/25 text-xs font-bold uppercase tracking-wider mb-4"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              1-on-1 Growth Consultation & Proposal
-            </motion.div>
-            <motion.h1
-              variants={fadeUp}
-              custom={1}
-              className="mb-6 font-display text-4xl sm:text-6xl font-extrabold leading-tight text-[#011B52] dark:text-white"
-            >
-              Get a Customized Growth Proposal & Direct Lead Strategy
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              custom={2}
-              className="max-w-2xl text-lg leading-8 text-muted-foreground dark:text-white/70"
-            >
-              Stop wasting money on agencies that don't bring phone calls. Tell us about your business, and our senior growth team will craft a clear plan to bring you daily customer enquiries.
-            </motion.p>
-            <motion.div variants={fadeUp} custom={3} className="mt-6 flex flex-wrap gap-3">
-              <Link to="/services/website-development" className="premium-badge">Website & Web Apps</Link>
-              <Link to="/services/seo-digital-presence" className="premium-badge">Google Map #1 Ranking</Link>
-              <Link to="/services/whatsapp-automation" className="premium-badge">24/7 WhatsApp Automation</Link>
-            </motion.div>
+      {/* Clean Hero */}
+      <section className="premium-hero relative pt-32 pb-10 sm:pt-36 sm:pb-12">
+        <div className="premium-grid-bg" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="max-w-3xl space-y-4"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
+              <Sparkles size={13} className="text-[#FE6F17]" />
+              <span>Project Discovery & Proposal</span>
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#011B52] dark:text-white leading-[1.08]">
+              Start Your Web or{" "}
+              <span className="brand-gradient-text">Software Project</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed max-w-2xl">
+              Share your project scope below. We will review your goals and return a clear milestone roadmap and fixed timeline within 24 hours.
+            </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Content */}
-      <section className="py-16">
-        <div className="section-container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid lg:grid-cols-5 gap-10">
-            {/* Form */}
-            <motion.div variants={fadeUp} custom={0} className="premium-card lg:col-span-3 p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-xl dark:bg-[#0b1329]/90 dark:border-white/10 dark:shadow-2xl">
+      {/* Form + Direct Channels */}
+      <section className="pb-20 pt-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Project Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="lg:col-span-7 rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-[#06122B]/85"
+            >
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-border dark:border-white/10">
                 <div>
-                  <span className="text-xs font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block">
-                    Instant AI Lead Diagnostic
+                  <span className="text-xs font-mono font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider block">
+                    Project Scope Brief
                   </span>
-                  <h2 className="font-display text-2xl font-bold text-[#011B52] dark:text-white">Service Enquiry & Proposal Request</h2>
+                  <h2 className="font-display text-2xl font-bold text-[#011B52] dark:text-white mt-0.5">
+                    Tell Us What You Want to Build
+                  </h2>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-300 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl border border-[#00A0E0]/25 bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300 flex items-center justify-center">
                   <Send size={18} />
                 </div>
               </div>
 
               {submitted && (
-                <div className="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-300">
-                  Thank you! Our senior team will review your business details and send your custom proposal via WhatsApp and email.
+                <div className="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+                  Thank you! Our team will review your project brief and respond via WhatsApp and email.
                 </div>
               )}
               {submitError && (
-                <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm font-medium text-red-300">
+                <div className="mb-6 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm font-medium text-rose-700 dark:text-rose-300">
                   {submitError}
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Anti-spam honeypot field (hidden from humans, trapped for bots) */}
-                <div className="absolute opacity-0 -z-50 pointer-events-none select-none h-0 w-0 overflow-hidden" aria-hidden="true" tabIndex={-1}>
+                {/* Anti-spam honeypot */}
+                <div
+                  className="absolute opacity-0 -z-50 pointer-events-none select-none h-0 w-0 overflow-hidden"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                >
                   <label htmlFor="website_url">Leave this field blank</label>
                   <input
                     type="text"
@@ -217,7 +236,8 @@ const Contact = () => {
                     tabIndex={-1}
                   />
                 </div>
-                <div className="grid sm:grid-cols-2 gap-5">
+
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className={labelClass}>Your Full Name *</label>
                     <input
@@ -226,24 +246,24 @@ const Contact = () => {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className={fieldClass}
-                      placeholder="e.g. Dr. Rajesh / Amit Sharma"
+                      placeholder="e.g. Amit Sharma"
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Business / Shop Name</label>
+                    <label className={labelClass}>Company / Brand Name</label>
                     <input
                       type="text"
                       value={form.businessName}
                       onChange={(e) => setForm({ ...form, businessName: e.target.value })}
                       className={fieldClass}
-                      placeholder="e.g. City Care Clinic / Apex Real Estate"
+                      placeholder="e.g. Apex Software / Studio"
                     />
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>Phone / WhatsApp Number *</label>
+                    <label className={labelClass}>Phone / WhatsApp *</label>
                     <input
                       type="tel"
                       required
@@ -254,162 +274,130 @@ const Contact = () => {
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Email Address</label>
+                    <label className={labelClass}>Work Email</label>
                     <input
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       className={fieldClass}
-                      placeholder="name@business.com"
+                      placeholder="name@company.com"
                     />
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className={labelClass}>City</label>
+                    <label className={labelClass}>Primary Requirement</label>
+                    <select
+                      value={form.need}
+                      onChange={(e) => setForm({ ...form, need: e.target.value })}
+                      className={fieldClass}
+                    >
+                      <option value="">Select requirement</option>
+                      {needOptions.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>Estimated Budget</label>
+                    <select
+                      value={form.budgetRange}
+                      onChange={(e) => setForm({ ...form, budgetRange: e.target.value })}
+                      className={fieldClass}
+                    >
+                      <option value="">Select budget range</option>
+                      {currency === "USD" ? (
+                        <>
+                          <option value="Starter ($250 - $500)">Starter ($250 - $500 USD)</option>
+                          <option value="Growth ($500 - $1,500)">Growth ($500 - $1,500 USD)</option>
+                          <option value="Scale-Up ($1,500 - $3,500)">Scale-Up ($1,500 - $3,500 USD)</option>
+                          <option value="Enterprise ($3,500+)">Enterprise ($3,500+ USD)</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="Starter (Rs. 10,000 - Rs. 25,000)">Starter (Rs. 10,000 - Rs. 25,000)</option>
+                          <option value="Growth (Rs. 25,000 - Rs. 50,000)">Growth (Rs. 25,000 - Rs. 50,000)</option>
+                          <option value="Scale-Up (Rs. 50,000 - Rs. 1,50,000)">Scale-Up (Rs. 50,000 - Rs. 1,50,000)</option>
+                          <option value="Enterprise (Rs. 1,50,000+)">Enterprise (Rs. 1,50,000+)</option>
+                        </>
+                      )}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Do You Have an Existing Website?</label>
+                    <select
+                      value={form.hasWebsite}
+                      onChange={(e) => setForm({ ...form, hasWebsite: e.target.value })}
+                      className={fieldClass}
+                    >
+                      <option value="">Select option</option>
+                      <option value="Yes">Yes (Need Redesign / Revamp)</option>
+                      <option value="No">No (Starting Fresh)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>City / Country</label>
                     <input
                       type="text"
                       value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })}
                       className={fieldClass}
-                      placeholder="New Delhi / Mumbai / Chandigarh"
-                    />
-                  </div>
-                  <div>
-                    <label className={labelClass}>State</label>
-                    <input
-                      type="text"
-                      value={form.state}
-                      onChange={(e) => setForm({ ...form, state: e.target.value })}
-                      className={fieldClass}
-                      placeholder="Punjab / Delhi NCR / Maharashtra"
+                      placeholder="e.g. Mumbai, India / Toronto"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className={labelClass}>Business Category (Optional)</label>
-                  <input
-                    type="text"
-                    value={form.businessType}
-                    onChange={(e) => setForm({ ...form, businessType: e.target.value })}
-                    className={fieldClass}
-                    placeholder="Clinic, retail shop, real estate, institute, salon, restaurant..."
-                  />
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className={labelClass}>Do you have a website?</label>
-                    <select
-                      value={form.hasWebsite}
-                      onChange={(e) => setForm({ ...form, hasWebsite: e.target.value })}
-                      className={`${fieldClass} bg-[#0b1329]`}
-                    >
-                      <option value="">Select option</option>
-                      <option value="Yes">Yes (Need Re-design / Better Leads)</option>
-                      <option value="No">No (Need New Website)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelClass}>Google Maps Profile?</label>
-                    <select
-                      value={form.hasGoogleProfile}
-                      onChange={(e) => setForm({ ...form, hasGoogleProfile: e.target.value })}
-                      className={`${fieldClass} bg-[#0b1329]`}
-                    >
-                      <option value="">Select option</option>
-                      <option value="Yes">Yes (Need #1 Ranking)</option>
-                      <option value="No">No (Need New Setup)</option>
-                      <option value="Not sure">Not Sure</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass}>What is your primary requirement?</label>
-                  <select
-                    value={form.need}
-                    onChange={(e) => setForm({ ...form, need: e.target.value })}
-                    className={`${fieldClass} bg-[#0b1329]`}
-                  >
-                    <option value="">Select your main objective</option>
-                    {needOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className={labelClass}>Estimated Budget Range</label>
-                  <select
-                    value={form.budgetRange}
-                    onChange={(e) => setForm({ ...form, budgetRange: e.target.value })}
-                    className={`${fieldClass} bg-[#0b1329]`}
-                  >
-                    <option value="">Select budget preference</option>
-                    {currency === "USD" ? (
-                      <>
-                        <option value="Starter ($250 - $500)">Starter ($250 - $500 USD)</option>
-                        <option value="Growth ($500 - $1,500)">Growth ($500 - $1,500 USD)</option>
-                        <option value="Scale-Up ($1,500 - $3,500)">Scale-Up ($1,500 - $3,500 USD)</option>
-                        <option value="Enterprise ($3,500+)">Enterprise ($3,500+ USD)</option>
-                      </>
-                    ) : (
-                      <>
-                        <option value="Starter (Rs. 2,999 - Rs. 9,999)">Starter (Rs. 2,999 - Rs. 9,999)</option>
-                        <option value="Growth (Rs. 10,000 - Rs. 25,000)">Growth (Rs. 10,000 - Rs. 25,000)</option>
-                        <option value="Scale-Up (Rs. 25,000 - Rs. 50,000)">Scale-Up (Rs. 25,000 - Rs. 50,000)</option>
-                        <option value="Enterprise (Rs. 50,000+)">Enterprise (Rs. 50,000+)</option>
-                      </>
-                    )}
-                  </select>
-                </div>
-
-                <div>
-                  <label className={labelClass}>Tell Us About Your Growth Goals</label>
+                  <label className={labelClass}>Project Details & Goals</label>
                   <textarea
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className={`${fieldClass} resize-none`}
-                    placeholder="Tell us what services you sell, who your main competitors are, and how many daily enquiries you'd like to receive..."
+                    placeholder="Briefly describe the website, software dashboard, or mobile app you want to build..."
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 hover:brightness-110 transition-all hover:scale-[1.01]"
                   disabled={isSubmitting}
+                  className="btn-brand-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm shadow-brand-orange"
                 >
-                  <Sparkles size={18} />
-                  {isSubmitting ? "Submitting Request..." : "Generate My Custom Proposal"}
-                  <ArrowRight size={18} />
+                  <Sparkles size={16} />
+                  <span>{isSubmitting ? "Submitting..." : "Send Project Brief"}</span>
+                  <ArrowRight size={16} />
                 </button>
 
-                <p className="text-xs leading-5 text-white/40 pt-1">
-                  🔒 Your details are 100% private. We will analyze your online presence and send you a custom proposal via WhatsApp and email.
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground pt-1">
+                  <Lock size={12} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>Your project details stay strictly confidential under NDA.</span>
                 </p>
               </form>
             </motion.div>
 
-            {/* Contact Info */}
-            <motion.div variants={fadeUp} custom={1} className="lg:col-span-2 space-y-5">
-              <h2 className="mb-4 font-display text-2xl font-bold text-white">Direct Channels</h2>
-
-              <div className="p-6 rounded-2xl bg-[#0b1329]/90 border border-white/10 space-y-3">
-                <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider block">Official Agency Profile</span>
-                <h3 className="font-display text-2xl font-bold text-white">{businessInfo.name}</h3>
-                <p className="text-xs leading-relaxed text-white/60">{businessInfo.tagline}</p>
-                <a
-                  href={businessInfo.website}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 hover:underline pt-1"
-                >
-                  {businessInfo.displayWebsite} →
-                </a>
+            {/* Right: Direct Channels */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="lg:col-span-5 space-y-4"
+            >
+              <div className="rounded-3xl border border-border bg-card p-6 shadow-sm dark:border-white/10 dark:bg-[#06122B]/85 space-y-2">
+                <span className="text-xs font-mono font-bold text-[#0284C7] dark:text-cyan-300 uppercase tracking-wider">
+                  Direct Channels
+                </span>
+                <h2 className="font-display text-2xl font-bold text-[#011B52] dark:text-white">
+                  {businessInfo.name}
+                </h2>
+                <p className="text-xs leading-relaxed text-muted-foreground dark:text-slate-300">
+                  Websites, custom SaaS dashboards, mobile apps, and API engineering—with clear milestone sign-offs.
+                </p>
               </div>
 
               {contactInfo.map((c) => {
@@ -419,14 +407,18 @@ const Contact = () => {
                     key={c.title}
                     href={c.href}
                     data-cta-location="contact_info"
-                    className="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/30 transition-all flex items-start gap-4 group"
+                    className="group flex items-start gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:border-[#00A0E0]/45 hover:shadow-md dark:border-white/10 dark:bg-[#06122B]/80"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center shrink-0 text-cyan-300 group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00A0E0]/25 bg-[#00A0E0]/10 text-[#0284C7] group-hover:bg-[#00A0E0] group-hover:text-white transition-colors dark:text-cyan-300">
                       <c.icon size={18} />
                     </div>
                     <div>
-                      <h3 className="font-display font-semibold text-white text-sm">{c.title}</h3>
-                      <p className="text-white/60 text-xs mt-0.5">{c.detail}</p>
+                      <h3 className="font-display text-sm font-bold text-[#011B52] dark:text-white">
+                        {c.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground dark:text-slate-300 mt-0.5">
+                        {c.detail}
+                      </p>
                     </div>
                   </CardTag>
                 );
@@ -438,48 +430,35 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta-location="contact_info"
-                className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all flex items-center gap-4 group"
+                className="flex items-center gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 transition-all hover:bg-emerald-500/15"
               >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-[#25D366] text-white shadow-lg shadow-emerald-500/20">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-md shadow-emerald-500/20">
                   <MessageCircle size={20} />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-white text-sm">Instant WhatsApp Founder Chat</h3>
-                  <p className="text-emerald-300 text-xs mt-0.5">Click to chat directly on WhatsApp for instant guidance</p>
+                  <h3 className="font-display text-sm font-bold text-[#011B52] dark:text-white">
+                    Instant WhatsApp Chat
+                  </h3>
+                  <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300 mt-0.5">
+                    Message our engineering team directly for quick scoping
+                  </p>
                 </div>
               </a>
 
-              <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-cyan-300 uppercase tracking-wider">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Our Non-Technical Guarantee
+              {/* Milestone Guarantee */}
+              <div className="rounded-2xl border border-border bg-slate-50 p-5 dark:border-white/10 dark:bg-[#020817]/60 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Milestone-Based Approval</span>
                 </div>
-                <p className="text-xs leading-relaxed text-white/60">
-                  We explain everything in plain English with 0 technical jargon. You get full control over your website, enquiries, and lead data.
+                <p className="text-xs leading-relaxed text-muted-foreground dark:text-slate-300">
+                  Review interactive wireframes and UI prototypes before full engineering begins—100% IP ownership from day one.
                 </p>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
-
-      {/* Map */}
-      {/*<section className="pb-16">*/}
-      {/*  <div className="section-container">*/}
-      {/*    <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl" style={{ height: 380 }}>*/}
-      {/*      <iframe*/}
-      {/*        src="https://www.google.com/maps?q=Ludhiana%2C%20Punjab&output=embed"*/}
-      {/*        width="100%"*/}
-      {/*        height="100%"*/}
-      {/*        style={{ border: 0 }}*/}
-      {/*        allowFullScreen*/}
-      {/*        loading="lazy"*/}
-      {/*        referrerPolicy="no-referrer-when-downgrade"*/}
-      {/*        title="Techneyo Solutions Service Area - India"*/}
-      {/*      />*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
-      {/*</section>*/}
     </div>
   );
 };
