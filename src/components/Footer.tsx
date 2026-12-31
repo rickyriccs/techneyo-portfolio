@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, Facebook, Instagram, MessageCircle, Calendar, Sparkles, Clock, ShieldCheck, CreditCard } from "lucide-react";
+import { Phone, Mail, Facebook, Instagram, MessageCircle, Calendar, Sparkles, Clock, ShieldCheck, MapPin } from "lucide-react";
 import { businessInfo } from "@/lib/business-info";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -186,6 +186,17 @@ const Footer = () => {
                 <Mail size={15} className="shrink-0 text-[#00A0E0] dark:text-cyan-400" />
                 <a href={`mailto:${businessInfo.email}`} className="hover:text-foreground dark:hover:text-white transition-colors">
                   {businessInfo.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin size={15} className="shrink-0 mt-0.5 text-[#FE6F17]" />
+                <a
+                  href={businessInfo.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground dark:hover:text-white transition-colors leading-relaxed"
+                >
+                  {businessInfo.address}
                 </a>
               </li>
               <li className="flex items-center gap-3">

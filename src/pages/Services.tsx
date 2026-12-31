@@ -19,6 +19,8 @@ import { organizationSchema } from "@/lib/schema";
 import { servicePages, servicePath } from "@/lib/seo-content";
 import { CoreServicesBento } from "@/components/sections/CoreServicesBento";
 import { DeliveryPipelineInfographic } from "@/components/infographics/DeliveryPipelineInfographic";
+import { ImpactComparisonInfographic } from "@/components/infographics/ImpactComparisonInfographic";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -94,7 +96,7 @@ const Services = () => {
 
       {/* 1. CLEAN SWISS-TECH HERO */}
       <section className="premium-hero relative pt-32 pb-12 sm:pt-36 sm:pb-16">
-        <div className="premium-grid-bg" aria-hidden="true" />
+        <HeroBackgroundMotion />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -102,14 +104,11 @@ const Services = () => {
             transition={{ duration: 0.45 }}
             className="max-w-3xl space-y-5"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
-              <Sparkles size={13} className="text-[#FE6F17]" />
-              <span>Design & Engineering Capabilities</span>
-            </div>
+            <span className="editorial-kicker">01 / Design &amp; Engineering Capabilities</span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#011B52] dark:text-white leading-[1.08]">
-              Websites, Custom Software &{" "}
-              <span className="brand-gradient-text">Scalable Systems</span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#011B52] dark:text-white leading-[1.06]">
+              Websites, Custom Software &amp;{" "}
+              <span className="italic font-normal text-[#FE6F17]">Scalable Systems.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed max-w-2xl">
@@ -238,8 +237,9 @@ const Services = () => {
         </div>
       </section>
 
-      {/* 4. INTERACTIVE DELIVERY PIPELINE */}
+      {/* 4. INTERACTIVE DELIVERY PIPELINE & IMPACT INFOGRAPHIC */}
       <DeliveryPipelineInfographic />
+      <ImpactComparisonInfographic />
 
       {/* 5. INTERACTIVE ACCORDION FAQS */}
       <section className="py-16 sm:py-20 border-t border-border dark:border-white/10">

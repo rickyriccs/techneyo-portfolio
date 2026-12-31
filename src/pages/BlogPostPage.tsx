@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -208,8 +209,7 @@ export const BlogPostPage = () => {
 
       {/* Article Hero */}
       <section className="relative pt-32 pb-10 overflow-hidden">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10 max-w-4xl">
           <Breadcrumbs
             items={[

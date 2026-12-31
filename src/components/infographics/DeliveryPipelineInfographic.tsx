@@ -109,17 +109,16 @@ export const DeliveryPipelineInfographic: React.FC = () => {
     <section className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300 mb-4">
-            <ShieldCheck size={14} className="text-[#00A0E0]" />
-            <span>Transparent Execution</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6 mb-12 sm:mb-14 dark:border-white/10">
+          <div className="max-w-2xl space-y-3">
+            <span className="editorial-kicker">03 / Delivery Process</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-[#011B52] dark:text-white">
+              Shipped in Milestones,{" "}
+              <span className="italic font-normal text-[#FE6F17]">Zero Surprises.</span>
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#011B52] dark:text-white">
-            How We Ship Award-Grade Products{" "}
-            <span className="brand-gradient-text">Without Surprises</span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground dark:text-slate-300">
-            Every project follows a milestone-verified pipeline. Click any stage below to inspect deliverables and client guarantees.
+          <p className="max-w-md text-sm sm:text-base text-muted-foreground dark:text-slate-300">
+            Select any stage below to inspect deliverables, tech stack, and client sign-off guarantees.
           </p>
         </div>
 

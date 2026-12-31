@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Calendar, MessageCircle, Sparkles, ShieldCheck } from "lucide-react";
+import { Calendar, MessageCircle, Sparkles } from "lucide-react";
 import { businessInfo } from "@/lib/business-info";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -10,14 +10,11 @@ export const ClosingCtaSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="premium-final-cta">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FE6F17]/30 bg-[#FE6F17]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-orange-300">
-              <ShieldCheck size={14} className="text-[#FE6F17]" />
-              <span>Milestone-Based Design Guarantee</span>
-            </div>
+            <span className="editorial-kicker">05 / Start a Project</span>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#011B52] dark:text-white leading-tight">
-              Ready for a Website & Product Clients{" "}
-              <span className="brand-gradient-text">Immediately Trust?</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-[#011B52] dark:text-white leading-tight">
+              Ready for a Website &amp; Product Clients{" "}
+              <span className="italic font-normal text-[#FE6F17]">Immediately Trust?</span>
             </h2>
 
             <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-300 leading-relaxed">

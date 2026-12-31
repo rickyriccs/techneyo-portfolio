@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import { businessInfo } from "@/lib/business-info";
 import { organizationSchema } from "@/lib/schema";
 
@@ -138,7 +139,7 @@ const PolicyPage = ({ type }: PolicyPageProps) => {
     <div className="public-premium min-h-screen overflow-hidden text-white">
       <PageMeta title={content.title} description={content.description} canonicalPath={content.path} schema={organizationSchema} />
       <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10 max-w-4xl">
           <p className="premium-eyebrow">{content.eyebrow}</p>
           <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-6xl">{content.heading}</h1>

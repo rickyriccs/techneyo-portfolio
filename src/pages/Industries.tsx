@@ -16,6 +16,8 @@ import PageMeta from "@/components/PageMeta";
 import { industryRegistry } from "@/lib/industry-data";
 import { usePersonalization } from "@/context/PersonalizationContext";
 import { useCurrency } from "@/context/CurrencyContext";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
+import { DeliveryPipelineInfographic } from "@/components/infographics/DeliveryPipelineInfographic";
 
 const iconMap: Record<string, React.ElementType> = {
   Stethoscope,
@@ -50,8 +52,7 @@ export const Industries: React.FC = () => {
 
       {/* Hero */}
       <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10">
           <motion.div initial="hidden" animate="visible" className="max-w-4xl">
             <motion.div
@@ -139,6 +140,9 @@ export const Industries: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Interactive Delivery Pipeline */}
+      <DeliveryPipelineInfographic />
 
       {/* Proposal Trigger CTA */}
       <section className="py-16 bg-slate-50 border-t border-border dark:bg-gradient-to-r dark:from-cyan-900/30 dark:via-[#0b1329] dark:to-blue-900/30 dark:border-white/10 text-center">

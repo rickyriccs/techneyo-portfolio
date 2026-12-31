@@ -68,14 +68,11 @@ export const ImpactComparisonInfographic: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left: Before / After Comparison Table */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FE6F17]/30 bg-[#FE6F17]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#EA580C] dark:text-orange-300">
-              <TrendingUp size={13} className="text-[#FE6F17]" />
-              <span>Measurable Business Impact</span>
-            </div>
+            <span className="editorial-kicker">04 / Measured Impact</span>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#011B52] dark:text-white leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#011B52] dark:text-white leading-tight">
               Why Redesigning With Techneyo{" "}
-              <span className="brand-gradient-cyan">Pays for Itself</span>
+              <span className="italic font-normal text-[#FE6F17]">Pays for Itself.</span>
             </h2>
 
             <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-300 leading-relaxed">

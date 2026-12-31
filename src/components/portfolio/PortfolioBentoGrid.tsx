@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Layers, TrendingUp, Sparkles } from "lucide-react";
+import { ArrowUpRight, TrendingUp, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   portfolioCaseStudies,
@@ -63,13 +63,10 @@ export const PortfolioBentoGrid: React.FC<PortfolioBentoGridProps> = ({
     <section className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header + Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 border-b border-border pb-6 dark:border-white/10">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
-              <Layers size={13} className="text-[#00A0E0]" />
-              <span>Portfolio & Case Studies</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#011B52] dark:text-white">
+            <span className="editorial-kicker">01 / Selected Work</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-[#011B52] dark:text-white">
               {title}
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-300">
@@ -118,19 +115,24 @@ export const PortfolioBentoGrid: React.FC<PortfolioBentoGridProps> = ({
           )}
         </div>
 
-        {/* Asymmetric Bento Grid */}
+        {/* Asymmetric Editorial Bento Grid */}
         <div
-          className={`grid grid-cols-1 gap-5 ${
-            featuredOnly ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
+          className={`grid grid-cols-1 gap-6 ${
+            featuredOnly ? "md:grid-cols-12" : "md:grid-cols-2 lg:grid-cols-3"
           }`}
         >
           {filteredProjects.map((project, idx) => {
+            const spanClass = featuredOnly
+              ? idx % 4 === 0 || idx % 4 === 3
+                ? "md:col-span-7"
+                : "md:col-span-5"
+              : "";
             const accentBadge =
               project.accent === "orange"
-                ? "border-[#FE6F17]/30 bg-[#FE6F17]/10 text-[#EA580C] dark:text-orange-300"
+                ? "text-[#EA580C] dark:text-orange-300"
                 : project.accent === "navy"
-                ? "border-[#011B52]/20 bg-[#011B52]/5 text-[#011B52] dark:border-white/20 dark:bg-white/10 dark:text-white"
-                : "border-[#00A0E0]/30 bg-[#00A0E0]/10 text-[#0284C7] dark:text-cyan-300";
+                ? "text-[#011B52] dark:text-white"
+                : "text-[#0284C7] dark:text-cyan-300";
 
             return (
               <motion.article
@@ -149,13 +151,13 @@ export const PortfolioBentoGrid: React.FC<PortfolioBentoGridProps> = ({
                     handleOpenProject(project);
                   }
                 }}
-                className="group relative flex flex-col justify-between rounded-3xl border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:border-[#00A0E0]/50 hover:shadow-xl hover:shadow-slate-900/5 cursor-pointer dark:border-white/10 dark:bg-[#06122B]/80 dark:hover:border-cyan-400/40"
+                className={`${spanClass} group relative flex flex-col justify-between rounded-2xl border border-border bg-white p-5 sm:p-6 shadow-sm transition-all duration-200 hover:border-[#011B52]/40 hover:shadow-lg cursor-pointer dark:border-white/10 dark:bg-[#06122B]/80 dark:hover:border-cyan-400/40`}
               >
-                {/* Top Row: Tag + Hero Metric */}
+                {/* Top Row: Editorial Tag + Hero Metric */}
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <span className={`rounded-full border px-3 py-1 text-[11px] font-bold ${accentBadge}`}>
-                      {project.tag}
+                    <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${accentBadge}`}>
+                      0{idx + 1} / {project.tag}
                     </span>
 
                     <div className="text-right">

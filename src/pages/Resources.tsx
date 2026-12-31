@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import SeoCta from "@/components/SeoCta";
 import { blogPosts } from "@/lib/seo-content";
 import { organizationSchema } from "@/lib/schema";
@@ -15,7 +16,7 @@ const Resources = () => (
       schema={organizationSchema}
     />
     <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-      <div className="premium-grid-bg" />
+      <HeroBackgroundMotion />
       <div className="section-container relative z-10 max-w-4xl">
         <p className="premium-eyebrow">Resources</p>
         <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-6xl">Practical digital growth guides for modern & global businesses.</h1>

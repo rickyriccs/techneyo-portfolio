@@ -10,7 +10,10 @@ export const businessInfo = {
   whatsappUrl:
     "https://wa.me/919988773122?text=Hello%20Techneyo%20Solutions%2C%20I%20want%20to%20discuss%20growing%20my%20business%20online.",
   areaServed: "India & Worldwide",
-  location: "India",
+  location: "Ludhiana, Punjab, India",
+  address: "SCO 2, Street No 9, Baba Deep Singh Nagar, Opposite Heera Dairy, Sua Road, LDH-6",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=SCO+2+Street+No+9+Baba+Deep+Singh+Nagar+Opposite+Heera+Dairy+Sua+Road+Ludhiana",
   workingHours: "Monday - Saturday: 11:00 AM - 7:00 PM IST",
   hoursDisplay: "Mon - Sat: 11:00 AM - 7:00 PM",
   socialProfiles: [

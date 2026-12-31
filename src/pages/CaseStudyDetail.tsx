@@ -2,15 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   Clock,
   Globe,
   MessageCircle,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
@@ -21,6 +18,8 @@ import {
   fetchCaseStudyById,
   portfolioCaseStudies,
 } from "@/lib/portfolio-data";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
+import { CaseStudyFlowInfographic } from "@/components/infographics/CaseStudyFlowInfographic";
 import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 
 const CaseStudyDetail = () => {
@@ -90,7 +89,7 @@ const CaseStudyDetail = () => {
 
       {/* Hero Header */}
       <section className="premium-hero relative pt-32 pb-12">
-        <div className="premium-grid-bg" aria-hidden="true" />
+        <HeroBackgroundMotion />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
           <Link
             to="/portfolio"
@@ -187,38 +186,12 @@ const CaseStudyDetail = () => {
             </div>
           </div>
 
-          {/* Challenge -> Solution -> Result Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-6 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-                <AlertCircle size={15} />
-                <span>01. The Challenge</span>
-              </div>
-              <p className="text-sm text-foreground/90 dark:text-slate-200 leading-relaxed">
-                {project.problem}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-6 space-y-2.5 shadow-sm dark:border-white/10">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#011B52] dark:text-cyan-300">
-                <Sparkles size={15} className="text-[#FE6F17]" />
-                <span>02. Engineering Solution</span>
-              </div>
-              <p className="text-sm text-foreground/90 dark:text-slate-200 leading-relaxed">
-                {project.solution}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-6 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 size={15} />
-                <span>03. Verified Result</span>
-              </div>
-              <p className="text-sm font-medium text-foreground dark:text-white leading-relaxed">
-                {project.result}
-              </p>
-            </div>
-          </div>
+          {/* Animated Challenge -> Solution -> Result Flow Infographic */}
+          <CaseStudyFlowInfographic
+            problem={project.problem}
+            solution={project.solution}
+            result={project.result}
+          />
 
           {/* Stack & Direct Actions */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-2xl border border-border bg-card p-6 shadow-sm dark:border-white/10">

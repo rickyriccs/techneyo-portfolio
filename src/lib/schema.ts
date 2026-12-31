@@ -11,11 +11,13 @@ export const organizationSchema = {
   areaServed: "India",
   location: {
     "@type": "Place",
-    name: "India",
+    name: "Techneyo Solutions Studio",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "India",
-      addressRegion: "India",
+      streetAddress: "SCO 2, Street No 9, Baba Deep Singh Nagar, Opposite Heera Dairy, Sua Road",
+      addressLocality: "Ludhiana",
+      addressRegion: "Punjab",
+      postalCode: "141003",
       addressCountry: "IN",
     },
   },

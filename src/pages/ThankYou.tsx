@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Home, MessageCircle } from "lucide-react";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import PageMeta from "@/components/PageMeta";
 import { businessInfo } from "@/lib/business-info";
 import { organizationSchema } from "@/lib/schema";
@@ -32,7 +33,7 @@ const ThankYou = () => {
         schema={organizationSchema}
       />
       <section className="premium-hero relative flex min-h-screen items-center overflow-hidden pt-28">
-        <div className="premium-grid-bg" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10 py-20">
           <div className="premium-card mx-auto max-w-3xl p-6 text-center sm:p-10">
             <p className="premium-eyebrow">Enquiry received</p>

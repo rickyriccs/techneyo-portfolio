@@ -212,20 +212,27 @@
 
   .public-premium {
     color-scheme: light;
-    background:
-      radial-gradient(circle at 14% 12%, rgb(0 160 224 / 0.08), transparent 24rem),
-      radial-gradient(circle at 82% 8%, rgb(254 111 23 / 0.06), transparent 26rem),
-      radial-gradient(circle at 50% 90%, rgb(1 27 82 / 0.04), transparent 28rem),
-      hsl(var(--background));
+    background-color: #FAFAFA;
+    background-image:
+      radial-gradient(circle at 18% 0%, rgb(0 160 224 / 0.045), transparent 28rem),
+      radial-gradient(circle at 88% 12%, rgb(254 111 23 / 0.035), transparent 26rem);
   }
 
   .dark .public-premium {
     color-scheme: dark;
-    background:
-      radial-gradient(circle at 14% 12%, rgb(0 212 255 / 0.16), transparent 24rem),
-      radial-gradient(circle at 82% 8%, rgb(139 92 246 / 0.12), transparent 26rem),
-      radial-gradient(circle at 50% 90%, rgb(16 185 129 / 0.07), transparent 28rem),
-      #030711;
+    background-color: #030711;
+    background-image:
+      radial-gradient(circle at 14% 12%, rgb(0 212 255 / 0.12), transparent 24rem),
+      radial-gradient(circle at 82% 8%, rgb(254 111 23 / 0.07), transparent 26rem);
+  }
+
+  .editorial-kicker {
+    @apply inline-flex items-center gap-3 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-muted-foreground dark:text-slate-400;
+  }
+
+  .editorial-kicker::before {
+    content: "";
+    @apply inline-block h-[1px] w-6 bg-[#FE6F17];
   }
 
   .premium-hero {

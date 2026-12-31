@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import {
   CheckCircle2,
   XCircle,
@@ -240,8 +241,7 @@ export const OfferDetails = () => {
 
       {/* Hero Banner */}
       <section className="relative pt-32 pb-14 overflow-hidden">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <Link

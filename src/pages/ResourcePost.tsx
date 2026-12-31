@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, HelpCircle } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import PageMeta from "@/components/PageMeta";
 import SeoCta from "@/components/SeoCta";
 import { businessInfo } from "@/lib/business-info";
@@ -27,7 +28,7 @@ const ResourcePost = () => {
     <div className="public-premium min-h-screen overflow-hidden text-white">
       <PageMeta title={post.seoTitle} description={post.metaDescription} canonicalPath={`/resources/${post.slug}`} schema={schema} />
       <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10 max-w-4xl">
           <Breadcrumbs items={[{ label: "Home", path: "/" }, { label: "Resources", path: "/resources" }, { label: post.title, path: `/resources/${post.slug}` }]} />
           <p className="premium-eyebrow">Business guide</p>

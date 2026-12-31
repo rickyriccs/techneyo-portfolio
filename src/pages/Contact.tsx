@@ -20,11 +20,19 @@ import { organizationSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 import { setLeadContext } from "@/lib/utm";
 import { useCurrency } from "@/context/CurrencyContext";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
+import { OnboardingRoadmapInfographic } from "@/components/infographics/OnboardingRoadmapInfographic";
 
 const contactInfo = [
   { icon: Phone, title: "Call / WhatsApp Direct", detail: businessInfo.phoneDisplay, href: businessInfo.phoneHref },
   { icon: Mail, title: "Official Email", detail: businessInfo.email, href: `mailto:${businessInfo.email}` },
-  { icon: MapPin, title: "Service Coverage", detail: `${businessInfo.location} | Serving Global Clients`, href: businessInfo.website },
+  {
+    icon: MapPin,
+    title: "Office Address (Ludhiana)",
+    detail: businessInfo.address,
+    href: businessInfo.googleMapsUrl,
+    external: true,
+  },
   { icon: Clock, title: "Support Hours (IST)", detail: "Mon - Sat: 11:00 AM - 7:00 PM" },
 ];
 
@@ -157,7 +165,7 @@ const Contact = () => {
 
       {/* Clean Hero */}
       <section className="premium-hero relative pt-32 pb-10 sm:pt-36 sm:pb-12">
-        <div className="premium-grid-bg" aria-hidden="true" />
+        <HeroBackgroundMotion />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -165,14 +173,11 @@ const Contact = () => {
             transition={{ duration: 0.45 }}
             className="max-w-3xl space-y-4"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
-              <Sparkles size={13} className="text-[#FE6F17]" />
-              <span>Project Discovery & Proposal</span>
-            </div>
+            <span className="editorial-kicker">01 / Project Discovery &amp; Scope</span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#011B52] dark:text-white leading-[1.08]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#011B52] dark:text-white leading-[1.06]">
               Start Your Web or{" "}
-              <span className="brand-gradient-text">Software Project</span>
+              <span className="italic font-normal text-[#FE6F17]">Software Project.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed max-w-2xl">
@@ -406,6 +411,8 @@ const Contact = () => {
                   <CardTag
                     key={c.title}
                     href={c.href}
+                    target={c.external ? "_blank" : undefined}
+                    rel={c.external ? "noopener noreferrer" : undefined}
                     data-cta-location="contact_info"
                     className="group flex items-start gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:border-[#00A0E0]/45 hover:shadow-md dark:border-white/10 dark:bg-[#06122B]/80"
                   >
@@ -454,6 +461,35 @@ const Contact = () => {
                 <p className="text-xs leading-relaxed text-muted-foreground dark:text-slate-300">
                   Review interactive wireframes and UI prototypes before full engineering begins—100% IP ownership from day one.
                 </p>
+              </div>
+
+              {/* 24-Hour Onboarding Motion Infographic */}
+              <OnboardingRoadmapInfographic />
+
+              {/* Office Location Map */}
+              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm dark:border-white/10">
+                <div className="flex items-center justify-between border-b border-border px-4 py-3 dark:border-white/10">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#011B52] dark:text-white">
+                    Visit Our Office
+                  </span>
+                  <a
+                    href={businessInfo.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-[#FE6F17] hover:underline"
+                  >
+                    Open in Maps →
+                  </a>
+                </div>
+                <iframe
+                  src="https://www.google.com/maps?q=Baba+Deep+Singh+Nagar,+Sua+Road,+Ludhiana&output=embed"
+                  width="100%"
+                  height="220"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Techneyo Solutions Office Location - Ludhiana"
+                />
               </div>
             </motion.div>
           </div>

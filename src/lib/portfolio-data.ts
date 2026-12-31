@@ -153,6 +153,7 @@ export const portfolioCaseStudies: CaseStudyItem[] = [
     ],
     stack: ["React", "TypeScript", "PostgreSQL", "PDF Engine"],
     previewUrl: "https://preview.techneyo.com/b2b-wholesale",
+    imageUrl: "/portfolio/b2b-wholesale.jpg",
   },
   {
     id: "food-ordering",
@@ -176,6 +177,7 @@ export const portfolioCaseStudies: CaseStudyItem[] = [
     ],
     stack: ["React", "Tailwind CSS", "UPI Gateway", "WebSockets"],
     previewUrl: "https://preview.techneyo.com/direct-ordering",
+    imageUrl: "/portfolio/direct-ordering.jpg",
   },
   {
     id: "ai-assistant",
@@ -199,6 +201,7 @@ export const portfolioCaseStudies: CaseStudyItem[] = [
     ],
     stack: ["Gemini / OpenAI", "RAG Vector DB", "React Widget", "Webhooks"],
     previewUrl: "https://preview.techneyo.com/ai-support",
+    imageUrl: "/portfolio/ai-support.jpg",
   },
   {
     id: "business-erp",
@@ -222,6 +225,7 @@ export const portfolioCaseStudies: CaseStudyItem[] = [
     ],
     stack: ["React", "Express / MySQL", "Recharts", "Role Auth"],
     previewUrl: "https://preview.techneyo.com/multi-store-erp",
+    imageUrl: "/portfolio/multi-store-erp.jpg",
   },
   {
     id: "table-reservation",
@@ -245,6 +249,7 @@ export const portfolioCaseStudies: CaseStudyItem[] = [
     ],
     stack: ["React", "Calendar Sync", "WhatsApp Reminders", "Razorpay"],
     previewUrl: "https://preview.techneyo.com/booking-engine",
+    imageUrl: "/portfolio/booking-engine.jpg",
   },
 ];
 

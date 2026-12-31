@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Copy, ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import SeoCta from "@/components/SeoCta";
 import { businessInfo } from "@/lib/business-info";
 import { organizationSchema } from "@/lib/schema";
@@ -17,7 +18,7 @@ const CompanyProfile = () => (
       schema={organizationSchema}
     />
     <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-      <div className="premium-grid-bg" />
+      <HeroBackgroundMotion />
       <div className="section-container relative z-10 max-w-4xl">
         <p className="premium-eyebrow">Company profile</p>
         <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-6xl">Official Techneyo Solutions media kit and business profile.</h1>

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageMeta from "@/components/PageMeta";
 import SeoCta from "@/components/SeoCta";
@@ -61,7 +62,7 @@ const ServiceDetail = () => {
     <div className="public-premium min-h-screen overflow-hidden text-white">
       <PageMeta title={service.seoTitle} description={service.metaDescription} keywords={service.keywords} canonicalPath={servicePath(service.slug)} schema={schema} />
       <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10">
           <Breadcrumbs items={[{ label: "Home", path: "/" }, { label: "Services", path: "/services" }, { label: service.title, path: servicePath(service.slug) }]} />
           <div className="max-w-4xl">

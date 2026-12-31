@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import { ArrowRight, SearchX } from "lucide-react";
 
 const NotFound = () => {
@@ -11,8 +12,8 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="public-premium flex min-h-screen items-center justify-center overflow-hidden px-4 text-white">
-      <div className="premium-grid-bg" />
+    <div className="public-premium relative flex min-h-screen items-center justify-center overflow-hidden px-4 text-foreground">
+      <HeroBackgroundMotion />
       <div className="premium-card relative z-10 max-w-xl p-8 text-center">
         <SearchX size={34} className="mx-auto mb-5 text-cyan-200" />
         <p className="premium-eyebrow">404</p>

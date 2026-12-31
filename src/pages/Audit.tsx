@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import {
   Sparkles,
   Zap,
@@ -218,8 +219,7 @@ export const Audit: React.FC = () => {
 
       {/* Hero Header */}
       <section className="premium-hero relative overflow-hidden pb-12 pt-32 sm:pb-16">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10 text-center max-w-4xl mx-auto">
           <motion.div initial="hidden" animate="visible">
             <motion.div

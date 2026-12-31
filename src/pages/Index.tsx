@@ -73,13 +73,17 @@ const Index = () => {
               transition={{ duration: 0.45 }}
               className="lg:col-span-6 space-y-6"
             >
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#011B52] dark:text-white leading-[1.08]">
-                Websites & Custom Software Engineered for{" "}
-                <span className="brand-gradient-text">Speed, Trust & Scale</span>
+              <span className="editorial-kicker">
+                00 / Design &amp; Engineering Practice
+              </span>
+
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-bold tracking-[-0.03em] text-[#011B52] dark:text-white leading-[1.04]">
+                Websites &amp; Custom Software Built for{" "}
+                <span className="italic font-normal text-[#FE6F17]">Speed, Trust &amp; Scale.</span>
               </h1>
 
               <p className="text-base sm:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed max-w-lg">
-                Clean interactive web platforms, bespoke SaaS dashboards, and mobile apps—backed by milestone design approvals.
+                We design and engineer interactive web platforms, bespoke SaaS dashboards, and mobile apps—with milestone sign-offs at every stage.
               </p>
 
               {/* Clean 2-Action CTA Row */}
@@ -116,16 +120,16 @@ const Index = () => {
           </div>
 
           {/* Live Proof Bar */}
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-border bg-white/85 p-4 sm:p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#06122B]/75">
+          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-border py-7 dark:border-white/10">
             {proofMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="group flex flex-col sm:flex-row sm:items-baseline justify-center gap-1 sm:gap-2.5 text-center px-2 py-1 transition-colors"
+                className="group flex flex-col justify-center px-2"
               >
-                <span className="font-mono text-2xl sm:text-3xl font-bold text-[#011B52] group-hover:text-[#FE6F17] transition-colors dark:text-white dark:group-hover:text-[#FE6F17]">
+                <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#011B52] group-hover:text-[#FE6F17] transition-colors dark:text-white dark:group-hover:text-[#FE6F17]">
                   <CountUpNumber target={metric.target} suffix={metric.suffix} />
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground dark:text-slate-400">
+                <span className="mt-1 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-muted-foreground dark:text-slate-400">
                   {metric.label}
                 </span>
               </div>

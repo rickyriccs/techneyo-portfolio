@@ -7,7 +7,6 @@ import {
   Smartphone,
   Workflow,
   ArrowUpRight,
-  Sparkles,
   CheckCircle2,
   Zap,
 } from "lucide-react";
@@ -17,16 +16,15 @@ export const CoreServicesBento: React.FC = () => {
     <section className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
-            <Sparkles size={13} className="text-[#00A0E0]" />
-            <span>Core Design & Engineering</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6 mb-10 sm:mb-12 dark:border-white/10">
+          <div className="max-w-2xl space-y-3">
+            <span className="editorial-kicker">02 / Core Capabilities</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-[#011B52] dark:text-white">
+              Four Disciplines, Built to{" "}
+              <span className="italic font-normal text-[#FE6F17]">Last.</span>
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#011B52] dark:text-white">
-            4 Pillars Built to{" "}
-            <span className="brand-gradient-text">Win & Retain Customers</span>
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-300">
+          <p className="max-w-md text-sm sm:text-base text-muted-foreground dark:text-slate-300">
             Every engagement starts with clean UI/UX architecture and milestone sign-offs—no generic templates, no hidden bloat.
           </p>
         </div>
@@ -37,13 +35,13 @@ export const CoreServicesBento: React.FC = () => {
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
-            className="group flex flex-col justify-between rounded-3xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#00A0E0]/50 hover:shadow-xl hover:shadow-slate-900/5 dark:border-white/10 dark:bg-[#06122B]/80"
+            className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#011B52]/40 hover:shadow-lg dark:border-white/10 dark:bg-[#06122B]/80"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3 py-1 text-xs font-bold text-[#0284C7] dark:text-cyan-300">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
                   <Globe2 size={14} />
-                  01 • Websites & UI/UX
+                  01 / Websites & UI/UX
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                   <Zap size={12} /> 99+ Speed
@@ -101,13 +99,13 @@ export const CoreServicesBento: React.FC = () => {
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
-            className="group flex flex-col justify-between rounded-3xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#00A0E0]/50 hover:shadow-xl hover:shadow-slate-900/5 dark:border-white/10 dark:bg-[#06122B]/80"
+            className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#011B52]/40 hover:shadow-lg dark:border-white/10 dark:bg-[#06122B]/80"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#FE6F17]/30 bg-[#FE6F17]/10 px-3 py-1 text-xs font-bold text-[#EA580C] dark:text-orange-300">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#EA580C] dark:text-orange-300">
                   <LayoutDashboard size={14} />
-                  02 • Web Apps & CRM
+                  02 / Web Apps & CRM
                 </span>
                 <span className="text-xs font-mono font-semibold text-muted-foreground dark:text-slate-400">
                   Role-Based Auth
@@ -163,13 +161,13 @@ export const CoreServicesBento: React.FC = () => {
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
-            className="group flex flex-col justify-between rounded-3xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#00A0E0]/50 hover:shadow-xl hover:shadow-slate-900/5 dark:border-white/10 dark:bg-[#06122B]/80"
+            className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#011B52]/40 hover:shadow-lg dark:border-white/10 dark:bg-[#06122B]/80"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#011B52]/20 bg-[#011B52]/5 px-3 py-1 text-xs font-bold text-[#011B52] dark:border-white/20 dark:bg-white/10 dark:text-white">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#011B52] dark:text-white">
                   <Smartphone size={14} />
-                  03 • Mobile Apps
+                  03 / Mobile Apps
                 </span>
                 <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                   iOS & Android
@@ -223,13 +221,13 @@ export const CoreServicesBento: React.FC = () => {
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.2 }}
-            className="group flex flex-col justify-between rounded-3xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#00A0E0]/50 hover:shadow-xl hover:shadow-slate-900/5 dark:border-white/10 dark:bg-[#06122B]/80"
+            className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-6 sm:p-7 shadow-sm transition-all hover:border-[#011B52]/40 hover:shadow-lg dark:border-white/10 dark:bg-[#06122B]/80"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                   <Workflow size={14} />
-                  04 • APIs & AI Software
+                  04 / APIs & AI Software
                 </span>
                 <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                   Real-Time Sync

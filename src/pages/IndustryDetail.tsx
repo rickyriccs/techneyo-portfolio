@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import {
   Stethoscope,
   ShoppingBag,
@@ -114,8 +115,7 @@ export const IndustryDetail: React.FC = () => {
 
       {/* Hero Section */}
       <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10">
           <motion.div initial="hidden" animate="visible" className="max-w-4xl">
             <motion.div

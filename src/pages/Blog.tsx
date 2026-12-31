@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import {
   Search,
   BookOpen,
@@ -167,8 +168,7 @@ export const Blog = () => {
 
       {/* Hero Header */}
       <section className="premium-hero relative overflow-hidden pb-12 pt-32">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10 max-w-4xl">
           <motion.div initial="hidden" animate="visible">
             <motion.p variants={fadeUp} custom={0} className="premium-eyebrow">

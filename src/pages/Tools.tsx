@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import { ArrowRight, Bot, CheckCircle2, LayoutDashboard, MessageCircle, Workflow, Wrench } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import PageMeta from "@/components/PageMeta";
@@ -93,8 +94,7 @@ const Tools = () => {
         schema={organizationSchema}
       />
       <section className="premium-hero relative overflow-hidden pb-20 pt-32">
-        <div className="premium-grid-bg" />
-        <div className="premium-orbit premium-orbit-a" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10">
           <motion.div initial="hidden" animate="visible" className="max-w-4xl">
             <motion.p variants={fadeUp} custom={0} className="premium-eyebrow">Digital tools</motion.p>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Building2, CheckCircle2, MapPin } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import PageMeta from "@/components/PageMeta";
 import SeoCta from "@/components/SeoCta";
 import { businessInfo } from "@/lib/business-info";
@@ -70,7 +71,7 @@ const LocalSeoPage = () => {
         schema={schema}
       />
       <section className="premium-hero relative overflow-hidden pb-16 pt-32">
-        <div className="premium-grid-bg" />
+        <HeroBackgroundMotion />
         <div className="section-container relative z-10">
           <Breadcrumbs items={[{ label: "Home", path: "/" }, { label: "Ludhiana Website Development", path: "/website-development-company-ludhiana" }]} />
           <div className="max-w-4xl">

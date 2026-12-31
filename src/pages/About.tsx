@@ -14,6 +14,7 @@ import PageMeta from "@/components/PageMeta";
 import { pageDescriptions } from "@/lib/business-info";
 import { organizationSchema } from "@/lib/schema";
 import { DeliveryPipelineInfographic } from "@/components/infographics/DeliveryPipelineInfographic";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import { TechStackMarquee } from "@/components/hero/TechStackMarquee";
 import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -61,7 +62,7 @@ const About = () => {
 
       {/* 1. CLEAN SWISS-TECH HERO */}
       <section className="premium-hero relative pt-32 pb-12 sm:pt-36 sm:pb-16">
-        <div className="premium-grid-bg" aria-hidden="true" />
+        <HeroBackgroundMotion />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -69,14 +70,11 @@ const About = () => {
             transition={{ duration: 0.45 }}
             className="max-w-3xl space-y-5"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
-              <Sparkles size={13} className="text-[#FE6F17]" />
-              <span>About Techneyo Solutions</span>
-            </div>
+            <span className="editorial-kicker">01 / About Techneyo Solutions</span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#011B52] dark:text-white leading-[1.08]">
-              An Engineering & Design Studio Built on{" "}
-              <span className="brand-gradient-text">Clarity and Craft</span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#011B52] dark:text-white leading-[1.06]">
+              An Engineering &amp; Design Studio Built on{" "}
+              <span className="italic font-normal text-[#FE6F17]">Clarity and Craft.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed max-w-2xl">
