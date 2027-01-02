@@ -15,17 +15,13 @@ const services = [
 ];
 
 const quickLinks = [
-  { label: "Global Tech Partner (Offshore)", path: "/global" },
-  { label: "Needs Diagnostic Quiz (60s)", path: "/solution-finder" },
   { label: "Portfolio & Case Studies", path: "/portfolio" },
   { label: "Blog & Insights", path: "/blog" },
   { label: "About Us", path: "/about" },
   { label: "Contact Us", path: "/contact" },
-  { label: "Company Profile", path: "/company-profile" },
   { label: "Privacy Policy", path: "/privacy-policy" },
   { label: "Terms & Conditions", path: "/terms-and-conditions" },
   { label: "Refund & Cancellation Policy", path: "/refund-cancellation-policy" },
-  { label: "Support", path: "/support" },
 ];
 
 const Footer = () => {
@@ -41,22 +37,22 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-16">
         <div className="relative overflow-hidden rounded-3xl border border-border bg-white p-8 sm:p-12 shadow-lg shadow-slate-900/5 dark:border-white/[0.12] dark:bg-gradient-to-r dark:from-[#06122B] dark:via-[#0B1E45] dark:to-[#020817] dark:shadow-[0_20px_50px_rgba(1,27,82,0.6)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            {/* Pathway 1: Solution Finder Quiz */}
+            {/* Pathway 1: Case Studies */}
             <div className="space-y-4 lg:border-r lg:border-border dark:lg:border-white/[0.08] lg:pr-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0E0]/30 bg-[#00A0E0]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0284C7] dark:text-cyan-300">
                 <Sparkles size={12} className="text-[#00A0E0]" />
-                <span>Instant Self-Service</span>
+                <span>Verified Work</span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#011B52] dark:text-white">
-                Find Your Solution in 60 Seconds
+                Explore Our Shipped Case Studies
               </h3>
               <p className="text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
-                Answer 4 quick questions about your industry bottleneck to receive instant recommendations, urgency ratings, and immediate solutions.
+                Inspect real web platforms, custom SaaS dashboards, mobile apps, and measurable speed &amp; retention outcomes.
               </p>
-              <Link to="/solution-finder" className="inline-block">
+              <Link to="/portfolio" className="inline-block">
                 <button className="btn-brand-secondary rounded-xl px-5 py-2.5 text-xs font-bold text-[#011B52] dark:text-cyan-200 dark:hover:text-white flex items-center gap-2">
                   <Sparkles size={14} className="text-[#00A0E0] dark:text-cyan-400" />
-                  <span>Start 60s Needs Quiz →</span>
+                  <span>View Portfolio &amp; Case Studies →</span>
                 </button>
               </Link>
             </div>

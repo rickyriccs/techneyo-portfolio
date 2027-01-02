@@ -5,7 +5,7 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 
-import { testConnection } from "./db.js";
+import { query, testConnection } from "./db.js";
 import authRoutes from "./routes/auth.js";
 import enquiriesRoutes from "./routes/enquiries.js";
 import bookingsRoutes from "./routes/bookings.js";
@@ -88,6 +88,37 @@ app.listen(PORT, async () => {
   const status = await testConnection();
   if (status.connected) {
     console.log("✅ MySQL database connected successfully!");
+    try {
+      await query(`
+        CREATE TABLE IF NOT EXISTS \`case_studies\` (
+          \`id\` VARCHAR(64) NOT NULL,
+          \`title\` VARCHAR(255) NOT NULL,
+          \`category\` VARCHAR(100) NOT NULL DEFAULT 'Websites',
+          \`industry\` VARCHAR(150) NOT NULL DEFAULT '',
+          \`tag\` VARCHAR(100) NOT NULL DEFAULT '',
+          \`is_featured\` TINYINT(1) NOT NULL DEFAULT 0,
+          \`is_published\` TINYINT(1) NOT NULL DEFAULT 1,
+          \`hero_metric\` VARCHAR(64) NOT NULL DEFAULT '',
+          \`hero_metric_label\` VARCHAR(150) NOT NULL DEFAULT '',
+          \`timeline\` VARCHAR(64) NOT NULL DEFAULT '',
+          \`accent\` VARCHAR(32) NOT NULL DEFAULT 'cyan',
+          \`problem\` TEXT NOT NULL,
+          \`solution\` TEXT NOT NULL,
+          \`result\` TEXT NOT NULL,
+          \`impact_stats\` JSON NULL,
+          \`stack\` JSON NULL,
+          \`preview_url\` VARCHAR(500) NOT NULL DEFAULT '',
+          \`image_url\` LONGTEXT NULL,
+          \`display_order\` INT NOT NULL DEFAULT 0,
+          \`created_at\` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          \`updated_at\` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+          PRIMARY KEY (\`id\`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+      `);
+      console.log("✅ Verified case_studies table.");
+    } catch (tableErr) {
+      console.warn("⚠️ Could not verify case_studies table:", tableErr.message);
+    }
   } else {
     console.warn("⚠️ MySQL connection note:", status.error);
     console.warn("ℹ️ Update MySQL credentials in .env.local to enable database connectivity.");

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Calendar, MessageCircle, Sparkles } from "lucide-react";
+import { Calendar, MessageCircle } from "lucide-react";
 import { businessInfo } from "@/lib/business-info";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -42,14 +42,6 @@ export const ClosingCtaSection: React.FC = () => {
               <MessageCircle size={16} />
               <span>WhatsApp Instant Chat</span>
             </a>
-
-            <Link
-              to="/solution-finder"
-              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-[#00A0E0] dark:text-slate-400 dark:hover:text-cyan-300 transition-colors pt-1"
-            >
-              <Sparkles size={13} />
-              <span>Or take the 60s Solution Finder Quiz →</span>
-            </Link>
           </div>
         </div>
       </div>

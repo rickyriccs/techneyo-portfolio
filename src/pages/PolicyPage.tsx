@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
-import { Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, ShieldCheck, ArrowRight } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
+import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 import { businessInfo } from "@/lib/business-info";
 import { organizationSchema } from "@/lib/schema";
 
 type PolicyPageProps = {
-  type: "privacy" | "terms" | "refund" | "support";
+  type: "privacy" | "terms" | "refund";
 };
 
 const pageContent = {
@@ -15,8 +16,8 @@ const pageContent = {
     title: "Privacy Policy | Techneyo Solutions",
     description:
       "Read the Techneyo Solutions privacy policy to understand how we collect, use, and protect enquiry and contact information.",
-    eyebrow: "Privacy Policy",
-    heading: "How Techneyo Solutions handles business enquiry and service data.",
+    kicker: "01 / Legal & Privacy",
+    heading: "Privacy Policy.",
     intro:
       "This Privacy Policy explains how Techneyo Solutions collects, uses, and protects information shared through our website, contact forms, WhatsApp, phone, email, and service discussions.",
     sections: [
@@ -47,8 +48,8 @@ const pageContent = {
     title: "Terms & Conditions | Techneyo Solutions",
     description:
       "Read the terms and conditions for using the Techneyo Solutions website and services.",
-    eyebrow: "Terms & Conditions",
-    heading: "Clear terms for website use, consultations, and service delivery.",
+    kicker: "01 / Legal & Terms",
+    heading: "Terms & Conditions.",
     intro:
       "These Terms & Conditions apply when you use the Techneyo Solutions website or contact us for website development, CRM, admin dashboard, automation, SEO, digital presence, or custom software services.",
     sections: [
@@ -83,8 +84,8 @@ const pageContent = {
     title: "Refund & Cancellation Policy | Techneyo Solutions",
     description:
       "Understand the refund and cancellation policy for Techneyo Solutions website, software, CRM, and digital service projects.",
-    eyebrow: "Refund & Cancellation Policy",
-    heading: "A clear refund and cancellation policy for our digital services.",
+    kicker: "01 / Legal & Billing",
+    heading: "Refund & Cancellation Policy.",
     intro:
       "At Techneyo Solutions, we strive to deliver high-quality digital services. Once a project has commenced or a digital service has been delivered, payments are generally non-refundable.",
     sections: [
@@ -102,86 +103,119 @@ const pageContent = {
       },
     ],
   },
-  support: {
-    path: "/support",
-    title: "Support | Techneyo Solutions",
-    description:
-      "Get support from Techneyo Solutions through WhatsApp, phone, or email for website, CRM, SEO, automation, and software service queries.",
-    eyebrow: "Support",
-    heading: "Support for websites, CRM tools, automation, and digital services.",
-    intro:
-      "Techneyo Solutions provides support through official website, email, phone, and WhatsApp channels for client enquiries, project discussions, and service-related communication.",
-    sections: [
-      {
-        title: "Support channels",
-        body: `You can contact us by WhatsApp/call at ${businessInfo.phoneDisplay} or email at ${businessInfo.email}. The contact form on this website can also be used for service and support requests.`,
-      },
-      {
-        title: "Response expectations",
-        body: "We aim to respond to business and support enquiries as soon as practical during working hours. Project-specific response times may depend on the service plan, issue type, and current workload.",
-      },
-      {
-        title: "Details to include",
-        body: "Please share your name, business name, phone number, project or website link if available, service type, issue summary, screenshots when useful, and the urgency of the request.",
-      },
-      {
-        title: "Official communication note",
-        body: "Techneyo Solutions uses official business communication channels for client enquiries, project discussions, and support. Customers can contact us through our website, email, phone, or WhatsApp.",
-      },
-    ],
-  },
 };
 
 const PolicyPage = ({ type }: PolicyPageProps) => {
   const content = pageContent[type];
 
   return (
-    <div className="public-premium min-h-screen overflow-hidden text-white">
-      <PageMeta title={content.title} description={content.description} canonicalPath={content.path} schema={organizationSchema} />
-      <section className="premium-hero relative overflow-hidden pb-16 pt-32">
+    <div className="public-premium min-h-screen overflow-x-hidden bg-background text-foreground">
+      <PageMeta
+        title={content.title}
+        description={content.description}
+        canonicalPath={content.path}
+        schema={organizationSchema}
+      />
+
+      {/* Editorial Hero */}
+      <section className="premium-hero relative overflow-hidden pt-32 pb-12 sm:pt-36 sm:pb-14">
         <HeroBackgroundMotion />
-        <div className="section-container relative z-10 max-w-4xl">
-          <p className="premium-eyebrow">{content.eyebrow}</p>
-          <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-6xl">{content.heading}</h1>
-          <p className="mt-6 text-lg leading-8 text-white/68">{content.intro}</p>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-3xl space-y-4">
+            <span className="editorial-kicker">{content.kicker}</span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#011B52] dark:text-white leading-[1.06]">
+              {content.heading}
+            </h1>
+            <p className="text-base sm:text-lg leading-relaxed text-muted-foreground dark:text-slate-300 max-w-2xl">
+              {content.intro}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="premium-section pt-8">
-        <div className="section-container grid gap-8 lg:grid-cols-[1fr_320px]">
-          <div className="space-y-5">
-            {content.sections.map((section) => (
-              <article key={section.title} className="premium-card p-6 sm:p-8">
-                <div className="mb-4 flex items-center gap-3">
-                  <ShieldCheck className="text-cyan-200" size={22} />
-                  <h2 className="font-display text-2xl font-bold text-white">{section.title}</h2>
+      {/* Policy Sections + Official Contact Sidebar */}
+      <section className="pb-16 pt-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-8 space-y-4">
+            {content.sections.map((section, idx) => (
+              <article
+                key={section.title}
+                className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm dark:border-white/10 dark:bg-[#06122B]/80"
+              >
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-[#FE6F17]">
+                    0{idx + 1}
+                  </span>
+                  <ShieldCheck className="text-[#00A0E0] shrink-0" size={18} />
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-[#011B52] dark:text-white">
+                    {section.title}
+                  </h2>
                 </div>
-                <p className="leading-7 text-white/64">{section.body}</p>
+                <p className="text-sm sm:text-base leading-relaxed text-muted-foreground dark:text-slate-300">
+                  {section.body}
+                </p>
               </article>
             ))}
           </div>
 
-          <aside className="premium-card h-fit p-6">
-            <p className="premium-eyebrow">Official contact</p>
-            <h2 className="font-display text-2xl font-bold text-white">{businessInfo.name}</h2>
-            <p className="mt-2 text-sm leading-6 text-white/60">{businessInfo.tagline}</p>
-            <div className="mt-6 space-y-3 text-sm text-white/64">
-              <a href={businessInfo.phoneHref} className="flex items-center gap-3 hover:text-white">
-                <Phone size={16} className="text-cyan-200" /> {businessInfo.phoneDisplay}
+          <aside className="lg:col-span-4 rounded-2xl border border-border bg-card p-6 shadow-sm dark:border-white/10 dark:bg-[#06122B]/85 space-y-5">
+            <div>
+              <span className="editorial-kicker">Official Contact</span>
+              <h2 className="mt-2 font-display text-xl font-bold text-[#011B52] dark:text-white">
+                {businessInfo.name}
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground dark:text-slate-400">
+                Ludhiana Web Development &amp; Custom Software Studio
+              </p>
+            </div>
+
+            <div className="space-y-3 border-t border-border pt-4 text-xs sm:text-sm text-muted-foreground dark:border-white/10 dark:text-slate-300">
+              <a
+                href={businessInfo.phoneHref}
+                className="flex items-center gap-3 hover:text-[#011B52] dark:hover:text-white transition-colors"
+              >
+                <Phone size={15} className="shrink-0 text-[#00A0E0]" />
+                <span>{businessInfo.phoneDisplay}</span>
               </a>
-              <a href={`mailto:${businessInfo.email}`} className="flex items-center gap-3 hover:text-white">
-                <Mail size={16} className="text-cyan-200" /> {businessInfo.email}
+              <a
+                href={`mailto:${businessInfo.email}`}
+                className="flex items-center gap-3 hover:text-[#011B52] dark:hover:text-white transition-colors"
+              >
+                <Mail size={15} className="shrink-0 text-[#00A0E0]" />
+                <span>{businessInfo.email}</span>
               </a>
-              <a href={businessInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
-                <MessageCircle size={16} className="text-cyan-200" /> Chat on WhatsApp
+              <a
+                href={businessInfo.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 hover:text-[#011B52] dark:hover:text-white transition-colors"
+              >
+                <MapPin size={15} className="shrink-0 mt-0.5 text-[#FE6F17]" />
+                <span className="leading-relaxed">{businessInfo.address}</span>
+              </a>
+              <a
+                href={businessInfo.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+              >
+                <MessageCircle size={15} className="shrink-0" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
-            <Link to="/contact" className="premium-btn premium-btn-primary mt-6 w-full">
-              Discuss Your Digital Requirement
+
+            <Link
+              to="/contact"
+              className="btn-brand-primary w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-bold shadow-brand-orange"
+            >
+              <span>Start a Project</span>
+              <ArrowRight size={14} />
             </Link>
           </aside>
         </div>
       </section>
+
+      <ClosingCtaSection />
     </div>
   );
 };
