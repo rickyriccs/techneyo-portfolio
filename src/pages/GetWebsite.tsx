@@ -424,7 +424,10 @@ const GetWebsite = () => {
         </div>
       </section>
 
-      {/* SECTION 2: WHAT DO YOU NEED? (NON-TECH FRIENDLY CARDS) */}
+      {/* SECTION 2: 4-ACT VISUAL BUSINESS STORYBOARD (PROBLEM -> VALUE -> PROOF) */}
+      <WebsiteStoryboard onCtaClick={() => scrollToForm()} />
+
+      {/* SECTION 3: WHAT DO YOU NEED? (PICK YOUR GOAL TO PRE-FILL FORM) */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
@@ -432,10 +435,10 @@ const GetWebsite = () => {
               Choose What Fits Your Business
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#011B52] dark:text-white sm:text-4xl">
-              Not Sure Where to Start? Pick Your Goal
+              Pick Your Website Goal &amp; Get Today&apos;s Pricing
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
-              Tap any option below to lock it into the form and get today&apos;s affordable pricing for your exact need.
+              Tap any option below to lock it into the form and get your free website plan + today&apos;s affordable pricing.
             </p>
           </div>
 
@@ -472,9 +475,6 @@ const GetWebsite = () => {
           </div>
         </div>
       </section>
-
-      {/* SECTION 3: 4-ACT VISUAL BUSINESS STORYBOARD */}
-      <WebsiteStoryboard onCtaClick={() => scrollToForm()} />
 
       {/* SECTION 4: STREAMLINED FINAL HURRY CTA BANNER */}
       <section className="py-16 sm:py-20">

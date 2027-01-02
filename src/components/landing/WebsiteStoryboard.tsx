@@ -98,7 +98,7 @@ const storyboardActs = [
  */
 const WebsiteStoryboard = ({ onCtaClick }: WebsiteStoryboardProps) => {
   return (
-    <section className="border-y border-border bg-slate-50/70 py-16 dark:bg-white/[0.02] sm:py-20">
+    <section className="border-b border-border bg-slate-50/70 py-16 dark:bg-white/[0.02] sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-[#FE6F17]">
