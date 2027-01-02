@@ -13,6 +13,12 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
+import {
+  ProblemSearchInfographic,
+  DoneForYouInfographic,
+  LeadFlowInfographic,
+  WhyTechneyoInfographic,
+} from "@/components/infographics/StoryboardInfographics";
 
 interface WebsiteStoryboardProps {
   onCtaClick: () => void;
@@ -28,6 +34,7 @@ const storyboardActs = [
     before: "No clear online home & missed enquiries",
     after: "Instant credibility the moment they tap your link",
     icon: AlertCircle,
+    Visual: ProblemSearchInfographic,
     accentClass: "text-[#FE6F17] bg-[#FE6F17]/10 border-[#FE6F17]/30",
     highlights: [
       { icon: Smartphone, text: "Outdated pages look broken on mobile" },
@@ -43,6 +50,7 @@ const storyboardActs = [
     before: "Weeks of DIY frustration & tech jargon",
     after: "Done-for-you website built for non-tech owners",
     icon: Layers,
+    Visual: DoneForYouInfographic,
     accentClass: "text-[#00A0E0] bg-[#00A0E0]/10 border-[#00A0E0]/30",
     highlights: [
       { icon: Sparkles, text: "Clean design tailored to your business" },
@@ -58,6 +66,7 @@ const storyboardActs = [
     before: "Relying only on word-of-mouth or manual replies",
     after: "Consistent daily enquiries sent straight to your phone",
     icon: TrendingUp,
+    Visual: LeadFlowInfographic,
     accentClass: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30",
     highlights: [
       { icon: Rocket, text: "Fast-loading pages that keep visitors reading" },
@@ -73,7 +82,9 @@ const storyboardActs = [
     before: "Expensive agencies & confusing contracts",
     after: "Affordable pricing today + dedicated support",
     icon: HeartHandshake,
-    accentClass: "text-[#011B52] dark:text-cyan-300 bg-[#011B52]/10 dark:bg-cyan-400/10 border-[#011B52]/20 dark:border-cyan-400/30",
+    Visual: WhyTechneyoInfographic,
+    accentClass:
+      "text-[#011B52] dark:text-cyan-300 bg-[#011B52]/10 dark:bg-cyan-400/10 border-[#011B52]/20 dark:border-cyan-400/30",
     highlights: [
       { icon: ShieldCheck, text: "No hidden costs or surprise renewals" },
       { icon: CheckCircle2, text: "Guided setup from idea to live website" },
@@ -83,12 +94,12 @@ const storyboardActs = [
 
 /**
  * Scrollable 4-act visual story timeline for /get-website.
- * Explains what Techneyo provides, how it helps the business, and why choose us in plain English.
+ * Pairs plain-English copy with custom animated SVG infographics.
  */
 const WebsiteStoryboard = ({ onCtaClick }: WebsiteStoryboardProps) => {
   return (
     <section className="border-y border-border bg-slate-50/70 py-16 dark:bg-white/[0.02] sm:py-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-[#FE6F17]">
             Your Business Storyboard
@@ -126,46 +137,52 @@ const WebsiteStoryboard = ({ onCtaClick }: WebsiteStoryboardProps) => {
               </div>
 
               <div className="rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#00A0E0]">
-                    {item.act} • {item.label}
-                  </span>
-                </div>
+                <div className="grid items-center gap-6 lg:grid-cols-12">
+                  {/* Left: Story Copy, Highlights, Before -> After */}
+                  <div className="lg:col-span-8">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#00A0E0]">
+                      {item.act} • {item.label}
+                    </span>
 
-                <h3 className="mt-2 font-display text-xl font-bold text-[#011B52] dark:text-white sm:text-2xl">
-                  {item.title}
-                </h3>
+                    <h3 className="mt-2 font-display text-xl font-bold text-[#011B52] dark:text-white sm:text-2xl">
+                      {item.title}
+                    </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {item.description}
-                </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      {item.description}
+                    </p>
 
-                {/* Highlights */}
-                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                  {item.highlights.map((hl) => (
-                    <div
-                      key={hl.text}
-                      className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-background/80 px-3.5 py-2.5 text-xs font-medium text-foreground dark:border-white/10 dark:bg-white/[0.03] sm:text-sm"
-                    >
-                      <hl.icon size={15} className="shrink-0 text-[#FE6F17]" />
-                      <span>{hl.text}</span>
+                    <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                      {item.highlights.map((hl) => (
+                        <div
+                          key={hl.text}
+                          className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-background/80 px-3.5 py-2.5 text-xs font-medium text-foreground dark:border-white/10 dark:bg-white/[0.03] sm:text-sm"
+                        >
+                          <hl.icon size={15} className="shrink-0 text-[#FE6F17]" />
+                          <span>{hl.text}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
 
-                {/* Before -> After Outcome Strip */}
-                <div className="mt-5 grid gap-2.5 rounded-xl border border-border bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-white/[0.03] sm:grid-cols-2 sm:gap-4">
-                  <div className="flex items-start gap-2">
-                    <span className="shrink-0 rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">
-                      Before
-                    </span>
-                    <span className="text-muted-foreground">{item.before}</span>
+                    <div className="mt-5 grid gap-2.5 rounded-xl border border-border bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-white/[0.03] sm:grid-cols-2 sm:gap-4">
+                      <div className="flex items-start gap-2">
+                        <span className="shrink-0 rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                          Before
+                        </span>
+                        <span className="text-muted-foreground">{item.before}</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="shrink-0 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                          After
+                        </span>
+                        <span className="font-semibold text-foreground">{item.after}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <span className="shrink-0 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-                      After
-                    </span>
-                    <span className="font-semibold text-foreground">{item.after}</span>
+
+                  {/* Right: Animated SVG Infographic */}
+                  <div className="flex items-center justify-center lg:col-span-4">
+                    <item.Visual />
                   </div>
                 </div>
               </div>
