@@ -6,13 +6,14 @@ import { trackEvent } from "@/lib/analytics";
 
 interface NominalHeaderProps {
   onCtaClick?: () => void;
+  whatsappUrl?: string;
 }
 
 /**
  * Distraction-free nominal header for dedicated paid-ad landing pages.
  * Keeps visitors focused on the page offer with zero outbound navigation links.
  */
-const NominalHeader = ({ onCtaClick }: NominalHeaderProps) => {
+const NominalHeader = ({ onCtaClick, whatsappUrl }: NominalHeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -75,7 +76,7 @@ const NominalHeader = ({ onCtaClick }: NominalHeaderProps) => {
             </a>
 
             <a
-              href={businessInfo.whatsappUrl}
+              href={whatsappUrl || businessInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-cta-location="nominal_header"

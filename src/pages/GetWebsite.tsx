@@ -27,6 +27,20 @@ import { trackEvent } from "@/lib/analytics";
 import { captureUtmData, setLeadContext, getSourceData } from "@/lib/utm";
 import { organizationSchema } from "@/lib/schema";
 
+const GET_WEBSITE_WHATSAPP_URL = `https://wa.me/919988773122?text=${encodeURIComponent(
+  "Hi Techneyo Solutions, I saw your website offer and want to get my free website plan & today's affordable pricing.",
+)}`;
+
+const industriesServed = [
+  "Shops & Retail",
+  "Clinics & Doctors",
+  "Real Estate",
+  "Consultants & Coaches",
+  "Manufacturers",
+  "Restaurants & Cafes",
+  "Service Businesses",
+];
+
 const websiteNeeds = [
   {
     id: "New Business Website",
@@ -180,7 +194,10 @@ const GetWebsite = () => {
         schema={organizationSchema}
       />
 
-      <NominalHeader onCtaClick={() => scrollToForm()} />
+      <NominalHeader
+        onCtaClick={() => scrollToForm()}
+        whatsappUrl={GET_WEBSITE_WHATSAPP_URL}
+      />
 
       {/* HERO + ABOVE-THE-FOLD LEAD FORM */}
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-slate-50 via-background to-background pb-16 pt-28 dark:from-[#040D21] dark:via-background dark:to-background sm:pb-20 sm:pt-32">
@@ -243,7 +260,7 @@ const GetWebsite = () => {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
-                  href={businessInfo.whatsappUrl}
+                  href={GET_WEBSITE_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="get_website_hero"
@@ -277,7 +294,7 @@ const GetWebsite = () => {
                     Get Your Free Website Plan &amp; Affordable Pricing
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    Takes 30 seconds. Get a free 1-page website idea and your custom quote today — zero obligation.
+                    Takes 30 seconds. Get a free 1-page website idea and your custom quote tailored for small &amp; growing budgets.
                   </p>
                 </div>
 
@@ -396,9 +413,11 @@ const GetWebsite = () => {
                     <ArrowRight size={18} />
                   </button>
 
-                  <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
-                    <Lock size={12} className="shrink-0 text-emerald-600" />
-                    Hurry — limited weekly slots. Free plan + quote, zero spam.
+                  <p className="flex items-start justify-center gap-1.5 text-center text-xs leading-relaxed text-muted-foreground">
+                    <Lock size={13} className="mt-0.5 shrink-0 text-emerald-600" />
+                    <span>
+                      Hurry — limited weekly slots. Just share your business details on WhatsApp &amp; we handle design, wording &amp; setup.
+                    </span>
                   </p>
                 </form>
               </div>
@@ -407,20 +426,36 @@ const GetWebsite = () => {
         </div>
       </section>
 
-      {/* COMPACT TRUST STRIP */}
+      {/* COMPACT TRUST STRIP + INDUSTRIES WE BUILD FOR */}
       <section className="border-b border-border bg-card/70 py-5">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 text-xs font-semibold text-foreground sm:px-6 sm:text-sm">
-          {[
-            "50+ Business Websites Delivered",
-            "100% Mobile-First Design",
-            "Direct WhatsApp & Call Setup",
-            "Zero Tech Jargon • Fast Launch",
-          ].map((trust) => (
-            <div key={trust} className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="shrink-0 text-emerald-500" />
-              <span>{trust}</span>
-            </div>
-          ))}
+        <div className="mx-auto max-w-6xl space-y-4 px-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs font-semibold text-foreground sm:text-sm">
+            {[
+              "50+ Business Websites Delivered",
+              "Ready in 5–7 Days",
+              "Serving India & Global Clients",
+              "100% Mobile-First & WhatsApp Ready",
+            ].map((trust) => (
+              <div key={trust} className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="shrink-0 text-emerald-500" />
+                <span>{trust}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 border-t border-border/70 pt-3.5 text-xs">
+            <span className="font-semibold text-muted-foreground">
+              Built for:
+            </span>
+            {industriesServed.map((industry) => (
+              <span
+                key={industry}
+                className="rounded-full border border-border bg-background px-2.5 py-1 font-medium text-foreground/85"
+              >
+                {industry}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -499,7 +534,7 @@ const GetWebsite = () => {
                 <ArrowRight size={17} />
               </button>
               <a
-                href={businessInfo.whatsappUrl}
+                href={GET_WEBSITE_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta-location="get_website_bottom_cta"
@@ -527,7 +562,7 @@ const GetWebsite = () => {
             <ArrowRight size={15} />
           </button>
           <a
-            href={businessInfo.whatsappUrl}
+            href={GET_WEBSITE_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             data-cta-location="get_website_sticky_mobile"
