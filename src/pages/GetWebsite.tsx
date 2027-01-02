@@ -21,6 +21,7 @@ import PageMeta from "@/components/PageMeta";
 import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import NominalHeader from "@/components/landing/NominalHeader";
 import NominalFooter from "@/components/landing/NominalFooter";
+import WebsiteStoryboard from "@/components/landing/WebsiteStoryboard";
 import { businessInfo } from "@/lib/business-info";
 import { createContactEnquiry } from "@/lib/contact-enquiries";
 import { trackEvent } from "@/lib/analytics";
@@ -69,27 +70,6 @@ const formNeedOptions = [
   "Booking / Appointment Website",
   "Redesign My Old Website",
   "Not Sure — Help Me Choose",
-];
-
-const steps = [
-  {
-    number: "01",
-    title: "Tell Us Your Goal",
-    description:
-      "Fill out the 30-second form above. No technical knowledge needed — just your name, number, and what you want your website to do.",
-  },
-  {
-    number: "02",
-    title: "Get Affordable Pricing Today",
-    description:
-      "We call or WhatsApp you with a simple, clear plan and today's special affordable pricing — with zero hidden fees.",
-  },
-  {
-    number: "03",
-    title: "We Build & Launch Everything",
-    description:
-      "From design and wording to mobile setup and WhatsApp buttons, our team handles everything so you can focus on your customers.",
-  },
 ];
 
 const benefits = [
@@ -486,38 +466,8 @@ const GetWebsite = () => {
         </div>
       </section>
 
-      {/* SECTION 3: HOW IT WORKS (3 SIMPLE STEPS) */}
-      <section className="border-y border-border bg-slate-50/70 py-16 dark:bg-white/[0.02] sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#FE6F17]">
-              Simple Process
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#011B52] dark:text-white sm:text-4xl">
-              From Idea to Live Website in 3 Easy Steps
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {steps.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-3xl font-bold text-[#00A0E0]">
-                  {step.number}
-                </span>
-                <h3 className="mt-3 font-display text-xl font-bold text-card-foreground">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 3: 4-ACT VISUAL BUSINESS STORYBOARD */}
+      <WebsiteStoryboard onCtaClick={() => scrollToForm()} />
 
       {/* SECTION 4: WHY NON-TECH OWNERS TRUST US + FINAL HURRY CTA */}
       <section className="py-16 sm:py-20">
