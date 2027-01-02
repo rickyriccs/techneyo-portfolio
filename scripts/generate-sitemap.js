@@ -20,8 +20,6 @@ const TODAY = new Date().toISOString().split("T")[0];
 // Core Static Pages
 const staticPages = [
   { path: "", priority: "1.0", changefreq: "weekly" },
-  { path: "/solution-finder", priority: "0.95", changefreq: "daily" },
-  { path: "/global", priority: "0.95", changefreq: "weekly" },
   { path: "/audit", priority: "0.95", changefreq: "daily" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
   { path: "/services", priority: "0.9", changefreq: "weekly" },
@@ -31,9 +29,8 @@ const staticPages = [
   { path: "/industries", priority: "0.8", changefreq: "weekly" },
   { path: "/tools", priority: "0.7", changefreq: "monthly" },
   { path: "/resources", priority: "0.8", changefreq: "weekly" },
-  { path: "/company-profile", priority: "0.7", changefreq: "monthly" },
   { path: "/contact", priority: "0.9", changefreq: "monthly" },
-  { path: "/support", priority: "0.8", changefreq: "monthly" },
+  { path: "/get-website", priority: "0.9", changefreq: "weekly" },
   { path: "/website-development-company-ludhiana", priority: "0.9", changefreq: "weekly" },
   { path: "/privacy-policy", priority: "0.5", changefreq: "yearly" },
   { path: "/terms-and-conditions", priority: "0.5", changefreq: "yearly" },

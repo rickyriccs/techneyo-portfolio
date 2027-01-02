@@ -37,12 +37,6 @@ const pages = [
     keywords: "refund policy, cancellation policy, techneyo solutions",
   },
   {
-    path: "support",
-    title: "Customer Support & Service Desk | Techneyo Solutions",
-    description: "Get 24/7 client support, technical assistance, and enquiry resolution from Techneyo Solutions.",
-    keywords: "techneyo support, customer care, tech support",
-  },
-  {
     path: "about",
     title: "About Techneyo Solutions | India's Fast-Growing Tech Agency",
     description: "Learn about Techneyo Solutions, our mission, leadership, and how we help local and national businesses grow with modern web technologies.",
@@ -97,16 +91,10 @@ const pages = [
     keywords: "website development company ludhiana, web designer ludhiana, website design punjab, best it company ludhiana",
   },
   {
-    path: "solution-finder",
-    title: "Find Your Solution | Exact Industry Needs & Urgency Diagnostic | Techneyo",
-    description: "Determine what your business needs in your industry. Complete our 30-second diagnostic quiz for real-time urgency hints and instant matched solution packages.",
-    keywords: "business needs quiz, solution finder, digital agency diagnostic, industry solutions, techneyo",
-  },
-  {
-    path: "global",
-    title: "Offshore Software & Web Development Partner in India | Techneyo Solutions",
-    description: "Hire dedicated top 1% senior full-stack developers and squads in India. Save 70% compared to US/UK agencies with 4-8 hours daily timezone overlap and 100% IP ownership.",
-    keywords: "hire developers india, offshore software development, dedicated tech team, offshore developers usa uk uae, techneyo global",
+    path: "get-website",
+    title: "Get an Affordable Business Website Today | Techneyo Solutions",
+    description: "Need a professional website that brings you calls and WhatsApp leads? Tell us what your business needs in 30 seconds and get affordable pricing today.",
+    keywords: "affordable business website, website design quote, business website development, get website today",
   },
 ];
 

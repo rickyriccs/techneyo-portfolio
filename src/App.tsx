@@ -22,7 +22,6 @@ import ServiceDetail from "./pages/ServiceDetail";
 import LocalSeoPage from "./pages/LocalSeoPage";
 import Resources from "./pages/Resources";
 import ResourcePost from "./pages/ResourcePost";
-import CompanyProfile from "./pages/CompanyProfile";
 import CaseStudies from "./pages/CaseStudies";
 import CaseStudyDetail from "./pages/CaseStudyDetail";
 import ThankYou from "./pages/ThankYou";
@@ -51,9 +50,7 @@ import AdminClientNeeds from "./pages/admin/AdminClientNeeds";
 import AdminVisitors from "./pages/admin/AdminVisitors";
 import Blog from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPostPage";
-import SolutionFinder from "./pages/SolutionFinder";
 import CustomPay from "./pages/CustomPay";
-import Global from "./pages/Global";
 
 import { PersonalizationProvider } from "@/context/PersonalizationContext";
 import { CurrencyProvider } from "@/context/CurrencyContext";
@@ -63,12 +60,14 @@ import Industries from "./pages/Industries";
 import IndustryDetail from "./pages/IndustryDetail";
 import Audit from "./pages/Audit";
 import VisitorCheckin from "./pages/VisitorCheckin";
+import GetWebsite from "./pages/GetWebsite";
 
 const AppRoutes = () => {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
   const isDedicatedCheckin = location.pathname === "/checkin" || location.pathname === "/visitor-checkin";
-  const hideMarketingChrome = isAdminRoute || isDedicatedCheckin;
+  const isDedicatedLanding = location.pathname === "/get-website";
+  const hideMarketingChrome = isAdminRoute || isDedicatedCheckin || isDedicatedLanding;
 
   return (
     <>
@@ -88,14 +87,10 @@ const AppRoutes = () => {
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/audit" element={<Audit />} />
           <Route path="/website-audit" element={<Navigate to="/audit" replace />} />
-          <Route path="/solution-finder" element={<SolutionFinder />} />
-          <Route path="/quiz" element={<Navigate to="/solution-finder" replace />} />
+          <Route path="/get-website" element={<GetWebsite />} />
           <Route path="/checkin" element={<VisitorCheckin />} />
           <Route path="/visitor-checkin" element={<Navigate to="/checkin" replace />} />
           <Route path="/pay" element={<CustomPay />} />
-          <Route path="/global" element={<Global />} />
-          <Route path="/offshore" element={<Navigate to="/global" replace />} />
-          <Route path="/hire-developers-india" element={<Navigate to="/global" replace />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/portfolio" element={<CaseStudies />} />
@@ -105,12 +100,10 @@ const AppRoutes = () => {
           <Route path="/website-development-company-ludhiana" element={<LocalSeoPage />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/resources/:slug" element={<ResourcePost />} />
-          <Route path="/company-profile" element={<CompanyProfile />} />
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/privacy-policy" element={<PolicyPage type="privacy" />} />
           <Route path="/terms-and-conditions" element={<PolicyPage type="terms" />} />
           <Route path="/refund-cancellation-policy" element={<PolicyPage type="refund" />} />
-          <Route path="/support" element={<PolicyPage type="support" />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route element={<AdminGuard />}>
             <Route path="/admin" element={<AdminLayout />}>
