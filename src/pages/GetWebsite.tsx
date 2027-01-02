@@ -11,7 +11,6 @@ import {
   Sparkles,
   Store,
   RefreshCw,
-  CalendarCheck,
   Briefcase,
   ArrowRight,
   Lock,
@@ -70,15 +69,6 @@ const formNeedOptions = [
   "Booking / Appointment Website",
   "Redesign My Old Website",
   "Not Sure — Help Me Choose",
-];
-
-const benefits = [
-  "Plain, simple language — zero confusing tech jargon",
-  "Looks sharp and loads fast on every mobile phone",
-  "Direct WhatsApp & Click-to-Call buttons built in",
-  "Google-friendly setup so local & global customers find you",
-  "Friendly support team available before and after launch",
-  "Transparent, affordable pricing tailored to your budget",
 ];
 
 const GetWebsite = () => {
@@ -182,7 +172,7 @@ const GetWebsite = () => {
     "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#011B52] dark:text-cyan-300";
 
   return (
-    <div id="top" className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div id="top" className="min-h-screen overflow-x-hidden bg-background pb-20 text-foreground md:pb-0">
       <PageMeta
         title="Get an Affordable Business Website Today | Techneyo Solutions"
         description="Need a professional website that brings you calls and WhatsApp leads? Tell us what your business needs in 30 seconds and get affordable pricing today."
@@ -218,11 +208,11 @@ const GetWebsite = () => {
                 Whether you run a local shop, clinic, service business, or growing brand — we build clean, mobile-ready websites that make customers trust you and contact you on WhatsApp or call.
               </p>
 
-              <div className="grid gap-3 pt-1 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2 sm:gap-3">
                 {[
                   {
                     icon: Smartphone,
-                    text: "Looks great on every mobile phone",
+                    text: "Looks great on every phone",
                   },
                   {
                     icon: MessageCircle,
@@ -230,40 +220,40 @@ const GetWebsite = () => {
                   },
                   {
                     icon: Sparkles,
-                    text: "We write & design everything for you",
+                    text: "We write & design it all for you",
                   },
                   {
                     icon: ShieldCheck,
-                    text: "Affordable pricing, zero hidden costs",
+                    text: "Affordable pricing, zero hidden fees",
                   },
                 ].map((item) => (
                   <div
                     key={item.text}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-sm"
+                    className="flex items-center gap-2.5 rounded-xl border border-border bg-card/90 px-3 py-2.5 shadow-sm"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00A0E0]/10 text-[#00A0E0]">
-                      <item.icon size={18} />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00A0E0]/10 text-[#00A0E0]">
+                      <item.icon size={16} />
                     </div>
-                    <span className="text-sm font-medium text-card-foreground">
+                    <span className="text-xs font-semibold text-card-foreground sm:text-sm">
                       {item.text}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={businessInfo.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="get_website_hero"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-300 sm:text-sm"
                 >
-                  <MessageCircle size={17} />
-                  Prefer WhatsApp? Chat With Us Now
+                  <MessageCircle size={16} />
+                  Prefer WhatsApp? Chat Now
                 </a>
                 <span className="text-xs text-muted-foreground">
-                  Fast reply during business hours ({businessInfo.hoursDisplay})
+                  Fast reply ({businessInfo.hoursDisplay})
                 </span>
               </div>
             </motion.div>
@@ -277,17 +267,17 @@ const GetWebsite = () => {
               transition={{ duration: 0.4, delay: 0.1 }}
               className="lg:col-span-5"
             >
-              <div className="rounded-2xl border-2 border-[#FE6F17]/30 bg-card p-6 shadow-xl shadow-slate-900/5 dark:border-[#FE6F17]/40 sm:p-7">
-                <div className="mb-5 space-y-1.5">
+              <div className="rounded-2xl border-2 border-[#FE6F17]/35 bg-card p-6 shadow-xl shadow-slate-900/5 dark:border-[#FE6F17]/40 sm:p-7">
+                <div className="mb-5 space-y-2">
                   <div className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                     <TrendingUp size={13} />
-                    Limited-Time Quote Offer
+                    Free Website Plan + Today&apos;s Offer
                   </div>
                   <h2 className="font-display text-2xl font-bold text-[#011B52] dark:text-white">
-                    Get Your Affordable Pricing Today
+                    Get Your Free Website Plan &amp; Affordable Pricing
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    Takes 30 seconds. Tell us what you need and our team will share your custom quote today.
+                    Takes 30 seconds. Get a free 1-page website idea and your custom quote today — zero obligation.
                   </p>
                 </div>
 
@@ -401,19 +391,36 @@ const GetWebsite = () => {
                     <span>
                       {isSubmitting
                         ? "Sending Your Request..."
-                        : "Get Affordable Pricing Today"}
+                        : "Get Free Plan & Pricing Today"}
                     </span>
                     <ArrowRight size={18} />
                   </button>
 
                   <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
                     <Lock size={12} className="shrink-0 text-emerald-600" />
-                    Hurry — limited weekly slots. Free quote, zero spam.
+                    Hurry — limited weekly slots. Free plan + quote, zero spam.
                   </p>
                 </form>
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* COMPACT TRUST STRIP */}
+      <section className="border-b border-border bg-card/70 py-5">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 text-xs font-semibold text-foreground sm:px-6 sm:text-sm">
+          {[
+            "50+ Business Websites Delivered",
+            "100% Mobile-First Design",
+            "Direct WhatsApp & Call Setup",
+            "Zero Tech Jargon • Fast Launch",
+          ].map((trust) => (
+            <div key={trust} className="flex items-center gap-2">
+              <CheckCircle2 size={16} className="shrink-0 text-emerald-500" />
+              <span>{trust}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -469,71 +476,69 @@ const GetWebsite = () => {
       {/* SECTION 3: 4-ACT VISUAL BUSINESS STORYBOARD */}
       <WebsiteStoryboard onCtaClick={() => scrollToForm()} />
 
-      {/* SECTION 4: WHY NON-TECH OWNERS TRUST US + FINAL HURRY CTA */}
+      {/* SECTION 4: STREAMLINED FINAL HURRY CTA BANNER */}
       <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-10 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-7">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#00A0E0]/10 px-3 py-1 text-xs font-bold text-[#00A0E0]">
-                <CalendarCheck size={14} />
-                Built for Business Owners
-              </div>
-              <h2 className="font-display text-2xl font-bold text-[#011B52] dark:text-white sm:text-3xl">
-                Everything You Need to Look Professional Online
-              </h2>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                You don&apos;t need to know coding, hosting, or design. We explain everything in plain English and build a website you&apos;ll be proud to share with every customer.
-              </p>
-
-              <ul className="grid gap-3 pt-2 sm:grid-cols-2">
-                {benefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-2.5 text-sm">
-                    <CheckCircle2
-                      size={18}
-                      className="mt-0.5 shrink-0 text-emerald-500"
-                    />
-                    <span className="text-card-foreground">{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-2xl bg-[#011B52] p-6 text-white sm:p-8 lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#FE6F17]">
-                Hurry — Offer Ending Soon
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-bold">
-                Ready to Get Affordable Website Pricing Today?
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Lock in your free consultation and custom quote before this week&apos;s design slots fill up.
-              </p>
-              <div className="mt-6 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => scrollToForm()}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FE6F17] px-5 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#e86210]"
-                >
-                  <span>Claim Today&apos;s Pricing</span>
-                  <ArrowRight size={16} />
-                </button>
-                <a
-                  href={businessInfo.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="get_website_bottom_cta"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-                >
-                  <MessageCircle size={16} />
-                  <span>Message on WhatsApp</span>
-                </a>
-              </div>
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="rounded-3xl bg-[#011B52] p-7 text-center text-white shadow-xl sm:p-12">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FE6F17]">
+              Hurry — Limited Weekly Design Slots
+            </p>
+            <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl font-bold sm:text-4xl">
+              Claim Your Free Website Plan &amp; Affordable Pricing Today
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+              Tell us what your business needs in 30 seconds. No tech jargon, no pushy sales — just a clear plan and today&apos;s best pricing.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => scrollToForm()}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FE6F17] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#e86210] sm:text-base"
+              >
+                <span>Get Free Plan &amp; Pricing Today</span>
+                <ArrowRight size={17} />
+              </button>
+              <a
+                href={businessInfo.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta-location="get_website_bottom_cta"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 sm:text-base"
+              >
+                <MessageCircle size={17} />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       <NominalFooter />
+
+      {/* STICKY MOBILE CTA BAR */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-3 py-2.5 shadow-lg backdrop-blur-lg md:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToForm()}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FE6F17] px-4 py-3 text-xs font-bold text-white shadow-md"
+          >
+            <span>Get Free Plan &amp; Pricing</span>
+            <ArrowRight size={15} />
+          </button>
+          <a
+            href={businessInfo.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-location="get_website_sticky_mobile"
+            aria-label="Chat on WhatsApp"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-3 text-xs font-bold text-emerald-700 dark:text-emerald-300"
+          >
+            <MessageCircle size={16} />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
     </div>
   );
 };
