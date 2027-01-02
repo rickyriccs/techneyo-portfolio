@@ -18,6 +18,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
+import { HeroBackgroundMotion } from "@/components/hero/HeroBackgroundMotion";
 import NominalHeader from "@/components/landing/NominalHeader";
 import NominalFooter from "@/components/landing/NominalFooter";
 import { businessInfo } from "@/lib/business-info";
@@ -212,8 +213,9 @@ const GetWebsite = () => {
       <NominalHeader onCtaClick={() => scrollToForm()} />
 
       {/* HERO + ABOVE-THE-FOLD LEAD FORM */}
-      <section className="relative border-b border-border bg-gradient-to-b from-slate-50 via-background to-background pb-16 pt-28 dark:from-[#040D21] dark:via-background dark:to-background sm:pb-20 sm:pt-32">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-slate-50 via-background to-background pb-16 pt-28 dark:from-[#040D21] dark:via-background dark:to-background sm:pb-20 sm:pt-32">
+        <HeroBackgroundMotion />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Clear Value Prop for Non-Tech Business Owners */}
             <motion.div
